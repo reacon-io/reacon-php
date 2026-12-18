@@ -6,8 +6,15 @@ function check(bool $value, string $message): void { if (!$value) throw new Runt
 $url = getenv('REACON_TEST_URL');
 $proxy=parse_url(getenv('REACON_FIXTURE_PROXY_ENDPOINT'));
 $encoded=rtrim(strtr(base64_encode($url), '+/', '-_'), '=');
-putenv('https_proxy=http://'.$encoded.':'.$proxy['pass'].'@'.$proxy['host'].':'.$proxy['port']);
-putenv('no_proxy='); putenv('NO_PROXY=');
+// symfony/http-client reads proxies from $_SERVER and, since 6.4.53, always sets CURLOPT_PROXY, so curl
+// no longer falls back to putenv() values. Set both, or the client bypasses the fixture proxy and
+// reaches the SDK's fixed public origin instead.
+$fixtureProxy = ['https_proxy' => 'http://'.$encoded.':'.$proxy['pass'].'@'.$proxy['host'].':'.$proxy['port'],
+    'HTTPS_PROXY' => null, 'no_proxy' => '', 'NO_PROXY' => ''];
+foreach ($fixtureProxy as $name => $value) {
+    if ($value === null) { putenv($name); unset($_SERVER[$name], $_ENV[$name]); continue; }
+    putenv($name.'='.$value); $_SERVER[$name] = $value;
+}
 $ca=tempnam(sys_get_temp_dir(), 'reacon-fixture-ca-');
 file_put_contents($ca, getenv('REACON_FIXTURE_CA_PEM'));
 register_shutdown_function(static fn() => unlink($ca));

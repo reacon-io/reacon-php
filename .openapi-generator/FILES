@@ -394,7 +394,6 @@ lib/Model/MailPostInboxByMessageIdReplyRequest.php
 lib/Model/MailPostInboxByMessageIdReplyResponse200.php
 lib/Model/MailPostInboxByMessageIdRequest.php
 lib/Model/MailPostInboxByMessageIdResponse200.php
-lib/Model/MailPostInboxByMessageIdResponse200Message.php
 lib/Model/MailPostMailboxesManualRequest.php
 lib/Model/MailPostMailboxesManualRequestImap.php
 lib/Model/MailPostMailboxesManualRequestSmtp.php
