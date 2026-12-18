@@ -3348,20 +3348,20 @@ class IntegrationsApi
      *
      * @param  string $capability capability (required)
      * @param  \Reacon\Sdk\Model\ExecuteIntegrationCapabilityRequest $execute_integration_capability_request execute_integration_capability_request (required)
-     * @param  string|null $x_lumenreach_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param  string|null $x_lumenreach_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_signature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param  string|null $x_reacon_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_signature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeIntegrationCapability'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\IntegrationCapabilityResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function executeIntegrationCapability($capability, $execute_integration_capability_request, $x_lumenreach_integration = null, $x_lumenreach_install_id = null, $x_lumenreach_timestamp = null, $x_lumenreach_event_id = null, $x_lumenreach_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
+    public function executeIntegrationCapability($capability, $execute_integration_capability_request, $x_reacon_integration = null, $x_reacon_install_id = null, $x_reacon_timestamp = null, $x_reacon_event_id = null, $x_reacon_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
     {
-        list($response) = $this->executeIntegrationCapabilityWithHttpInfo($capability, $execute_integration_capability_request, $x_lumenreach_integration, $x_lumenreach_install_id, $x_lumenreach_timestamp, $x_lumenreach_event_id, $x_lumenreach_signature, $contentType);
+        list($response) = $this->executeIntegrationCapabilityWithHttpInfo($capability, $execute_integration_capability_request, $x_reacon_integration, $x_reacon_install_id, $x_reacon_timestamp, $x_reacon_event_id, $x_reacon_signature, $contentType);
         return $response;
     }
 
@@ -3372,20 +3372,20 @@ class IntegrationsApi
      *
      * @param  string $capability (required)
      * @param  \Reacon\Sdk\Model\ExecuteIntegrationCapabilityRequest $execute_integration_capability_request (required)
-     * @param  string|null $x_lumenreach_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param  string|null $x_lumenreach_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_signature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param  string|null $x_reacon_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_signature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeIntegrationCapability'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\IntegrationCapabilityResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function executeIntegrationCapabilityWithHttpInfo($capability, $execute_integration_capability_request, $x_lumenreach_integration = null, $x_lumenreach_install_id = null, $x_lumenreach_timestamp = null, $x_lumenreach_event_id = null, $x_lumenreach_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
+    public function executeIntegrationCapabilityWithHttpInfo($capability, $execute_integration_capability_request, $x_reacon_integration = null, $x_reacon_install_id = null, $x_reacon_timestamp = null, $x_reacon_event_id = null, $x_reacon_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
     {
-        $request = $this->executeIntegrationCapabilityRequest($capability, $execute_integration_capability_request, $x_lumenreach_integration, $x_lumenreach_install_id, $x_lumenreach_timestamp, $x_lumenreach_event_id, $x_lumenreach_signature, $contentType);
+        $request = $this->executeIntegrationCapabilityRequest($capability, $execute_integration_capability_request, $x_reacon_integration, $x_reacon_install_id, $x_reacon_timestamp, $x_reacon_event_id, $x_reacon_signature, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
         return \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\IntegrationCapabilityResponse');
     }
@@ -3397,19 +3397,19 @@ class IntegrationsApi
      *
      * @param  string $capability (required)
      * @param  \Reacon\Sdk\Model\ExecuteIntegrationCapabilityRequest $execute_integration_capability_request (required)
-     * @param  string|null $x_lumenreach_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param  string|null $x_lumenreach_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_signature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param  string|null $x_reacon_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_signature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeIntegrationCapability'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function executeIntegrationCapabilityAsync($capability, $execute_integration_capability_request, $x_lumenreach_integration = null, $x_lumenreach_install_id = null, $x_lumenreach_timestamp = null, $x_lumenreach_event_id = null, $x_lumenreach_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
+    public function executeIntegrationCapabilityAsync($capability, $execute_integration_capability_request, $x_reacon_integration = null, $x_reacon_install_id = null, $x_reacon_timestamp = null, $x_reacon_event_id = null, $x_reacon_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
     {
-        return $this->executeIntegrationCapabilityAsyncWithHttpInfo($capability, $execute_integration_capability_request, $x_lumenreach_integration, $x_lumenreach_install_id, $x_lumenreach_timestamp, $x_lumenreach_event_id, $x_lumenreach_signature, $contentType)
+        return $this->executeIntegrationCapabilityAsyncWithHttpInfo($capability, $execute_integration_capability_request, $x_reacon_integration, $x_reacon_install_id, $x_reacon_timestamp, $x_reacon_event_id, $x_reacon_signature, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3424,19 +3424,19 @@ class IntegrationsApi
      *
      * @param  string $capability (required)
      * @param  \Reacon\Sdk\Model\ExecuteIntegrationCapabilityRequest $execute_integration_capability_request (required)
-     * @param  string|null $x_lumenreach_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param  string|null $x_lumenreach_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_signature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param  string|null $x_reacon_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_signature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeIntegrationCapability'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function executeIntegrationCapabilityAsyncWithHttpInfo($capability, $execute_integration_capability_request, $x_lumenreach_integration = null, $x_lumenreach_install_id = null, $x_lumenreach_timestamp = null, $x_lumenreach_event_id = null, $x_lumenreach_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
+    public function executeIntegrationCapabilityAsyncWithHttpInfo($capability, $execute_integration_capability_request, $x_reacon_integration = null, $x_reacon_install_id = null, $x_reacon_timestamp = null, $x_reacon_event_id = null, $x_reacon_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
     {
-        $request = $this->executeIntegrationCapabilityRequest($capability, $execute_integration_capability_request, $x_lumenreach_integration, $x_lumenreach_install_id, $x_lumenreach_timestamp, $x_lumenreach_event_id, $x_lumenreach_signature, $contentType);
+        $request = $this->executeIntegrationCapabilityRequest($capability, $execute_integration_capability_request, $x_reacon_integration, $x_reacon_install_id, $x_reacon_timestamp, $x_reacon_event_id, $x_reacon_signature, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
             ->then(static fn ($response) => \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\IntegrationCapabilityResponse'));
     }
@@ -3446,17 +3446,17 @@ class IntegrationsApi
      *
      * @param  string $capability (required)
      * @param  \Reacon\Sdk\Model\ExecuteIntegrationCapabilityRequest $execute_integration_capability_request (required)
-     * @param  string|null $x_lumenreach_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param  string|null $x_lumenreach_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param  string|null $x_lumenreach_signature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_integration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param  string|null $x_reacon_install_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_timestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_event_id Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param  string|null $x_reacon_signature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['executeIntegrationCapability'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function executeIntegrationCapabilityRequest($capability, $execute_integration_capability_request, $x_lumenreach_integration = null, $x_lumenreach_install_id = null, $x_lumenreach_timestamp = null, $x_lumenreach_event_id = null, $x_lumenreach_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
+    public function executeIntegrationCapabilityRequest($capability, $execute_integration_capability_request, $x_reacon_integration = null, $x_reacon_install_id = null, $x_reacon_timestamp = null, $x_reacon_event_id = null, $x_reacon_signature = null, string $contentType = self::contentTypes['executeIntegrationCapability'][0])
     {
 
         // verify the required parameter 'capability' is set
@@ -3488,24 +3488,24 @@ class IntegrationsApi
 
 
         // header params
-        if ($x_lumenreach_integration !== null) {
-            $headerParams['x-lumenreach-integration'] = ObjectSerializer::toHeaderValue($x_lumenreach_integration);
+        if ($x_reacon_integration !== null) {
+            $headerParams['x-reacon-integration'] = ObjectSerializer::toHeaderValue($x_reacon_integration);
         }
         // header params
-        if ($x_lumenreach_install_id !== null) {
-            $headerParams['x-lumenreach-install-id'] = ObjectSerializer::toHeaderValue($x_lumenreach_install_id);
+        if ($x_reacon_install_id !== null) {
+            $headerParams['x-reacon-install-id'] = ObjectSerializer::toHeaderValue($x_reacon_install_id);
         }
         // header params
-        if ($x_lumenreach_timestamp !== null) {
-            $headerParams['x-lumenreach-timestamp'] = ObjectSerializer::toHeaderValue($x_lumenreach_timestamp);
+        if ($x_reacon_timestamp !== null) {
+            $headerParams['x-reacon-timestamp'] = ObjectSerializer::toHeaderValue($x_reacon_timestamp);
         }
         // header params
-        if ($x_lumenreach_event_id !== null) {
-            $headerParams['x-lumenreach-event-id'] = ObjectSerializer::toHeaderValue($x_lumenreach_event_id);
+        if ($x_reacon_event_id !== null) {
+            $headerParams['x-reacon-event-id'] = ObjectSerializer::toHeaderValue($x_reacon_event_id);
         }
         // header params
-        if ($x_lumenreach_signature !== null) {
-            $headerParams['x-lumenreach-signature'] = ObjectSerializer::toHeaderValue($x_lumenreach_signature);
+        if ($x_reacon_signature !== null) {
+            $headerParams['x-reacon-signature'] = ObjectSerializer::toHeaderValue($x_reacon_signature);
         }
 
         // path params

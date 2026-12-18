@@ -77,7 +77,7 @@ class MailPostInboxByMessageIdResponse200 implements ModelInterface, ArrayAccess
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'message' => true
+        'message' => false
     ];
 
     /**
@@ -274,7 +274,7 @@ class MailPostInboxByMessageIdResponse200 implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['message'] === null && !$this->isNullableSetToNull('message')) {
+        if ($this->container['message'] === null) {
             $invalidProperties[] = "'message' can't be null";
         }
         return $invalidProperties;
@@ -311,9 +311,8 @@ class MailPostInboxByMessageIdResponse200 implements ModelInterface, ArrayAccess
      */
     public function setMessage($message)
     {
-        $this->openAPINullablesSetToNull = array_values(array_diff($this->openAPINullablesSetToNull, ['message']));
         if (is_null($message)) {
-            $this->openAPINullablesSetToNull[] = 'message';
+            throw new \InvalidArgumentException('non-nullable message cannot be null');
         }
         $this->container['message'] = $message;
 
