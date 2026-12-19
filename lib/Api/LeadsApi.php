@@ -1248,14 +1248,14 @@ class LeadsApi
      * Update a lead
      *
      * @param  string $lead_id lead_id (required)
-     * @param  \Reacon\Sdk\Model\UpdateLeadRequest $update_lead_request update_lead_request (required)
+     * @param  \Reacon\Sdk\Model\UpdateLeadRequest|null $update_lead_request update_lead_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLead'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\UpdateLeadResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function updateLead($lead_id, $update_lead_request, string $contentType = self::contentTypes['updateLead'][0])
+    public function updateLead($lead_id, $update_lead_request = null, string $contentType = self::contentTypes['updateLead'][0])
     {
         list($response) = $this->updateLeadWithHttpInfo($lead_id, $update_lead_request, $contentType);
         return $response;
@@ -1267,14 +1267,14 @@ class LeadsApi
      * Update a lead
      *
      * @param  string $lead_id (required)
-     * @param  \Reacon\Sdk\Model\UpdateLeadRequest $update_lead_request (required)
+     * @param  \Reacon\Sdk\Model\UpdateLeadRequest|null $update_lead_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLead'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\UpdateLeadResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateLeadWithHttpInfo($lead_id, $update_lead_request, string $contentType = self::contentTypes['updateLead'][0])
+    public function updateLeadWithHttpInfo($lead_id, $update_lead_request = null, string $contentType = self::contentTypes['updateLead'][0])
     {
         $request = $this->updateLeadRequest($lead_id, $update_lead_request, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
@@ -1287,13 +1287,13 @@ class LeadsApi
      * Update a lead
      *
      * @param  string $lead_id (required)
-     * @param  \Reacon\Sdk\Model\UpdateLeadRequest $update_lead_request (required)
+     * @param  \Reacon\Sdk\Model\UpdateLeadRequest|null $update_lead_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLead'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateLeadAsync($lead_id, $update_lead_request, string $contentType = self::contentTypes['updateLead'][0])
+    public function updateLeadAsync($lead_id, $update_lead_request = null, string $contentType = self::contentTypes['updateLead'][0])
     {
         return $this->updateLeadAsyncWithHttpInfo($lead_id, $update_lead_request, $contentType)
             ->then(
@@ -1309,13 +1309,13 @@ class LeadsApi
      * Update a lead
      *
      * @param  string $lead_id (required)
-     * @param  \Reacon\Sdk\Model\UpdateLeadRequest $update_lead_request (required)
+     * @param  \Reacon\Sdk\Model\UpdateLeadRequest|null $update_lead_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLead'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateLeadAsyncWithHttpInfo($lead_id, $update_lead_request, string $contentType = self::contentTypes['updateLead'][0])
+    public function updateLeadAsyncWithHttpInfo($lead_id, $update_lead_request = null, string $contentType = self::contentTypes['updateLead'][0])
     {
         $request = $this->updateLeadRequest($lead_id, $update_lead_request, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
@@ -1326,13 +1326,13 @@ class LeadsApi
      * Create request for operation 'updateLead'
      *
      * @param  string $lead_id (required)
-     * @param  \Reacon\Sdk\Model\UpdateLeadRequest $update_lead_request (required)
+     * @param  \Reacon\Sdk\Model\UpdateLeadRequest|null $update_lead_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLead'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateLeadRequest($lead_id, $update_lead_request, string $contentType = self::contentTypes['updateLead'][0])
+    public function updateLeadRequest($lead_id, $update_lead_request = null, string $contentType = self::contentTypes['updateLead'][0])
     {
 
         // verify the required parameter 'lead_id' is set
@@ -1342,12 +1342,6 @@ class LeadsApi
             );
         }
 
-        // verify the required parameter 'update_lead_request' is set
-        if ($update_lead_request === null || (is_array($update_lead_request) && count($update_lead_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $update_lead_request when calling updateLead'
-            );
-        }
 
 
         $resourcePath = '/v1/leads/{leadId}/update';
