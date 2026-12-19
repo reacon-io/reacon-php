@@ -5027,14 +5027,14 @@ class IntegrationsApi
      * Link an MCP identity
      *
      * @param  string $team_id team_id (required)
-     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest $link_mcp_identity_request link_mcp_identity_request (required)
+     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest|null $link_mcp_identity_request link_mcp_identity_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linkMcpIdentity'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\McpIdentityResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function linkMcpIdentity($team_id, $link_mcp_identity_request, string $contentType = self::contentTypes['linkMcpIdentity'][0])
+    public function linkMcpIdentity($team_id, $link_mcp_identity_request = null, string $contentType = self::contentTypes['linkMcpIdentity'][0])
     {
         list($response) = $this->linkMcpIdentityWithHttpInfo($team_id, $link_mcp_identity_request, $contentType);
         return $response;
@@ -5046,14 +5046,14 @@ class IntegrationsApi
      * Link an MCP identity
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest $link_mcp_identity_request (required)
+     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest|null $link_mcp_identity_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linkMcpIdentity'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\McpIdentityResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function linkMcpIdentityWithHttpInfo($team_id, $link_mcp_identity_request, string $contentType = self::contentTypes['linkMcpIdentity'][0])
+    public function linkMcpIdentityWithHttpInfo($team_id, $link_mcp_identity_request = null, string $contentType = self::contentTypes['linkMcpIdentity'][0])
     {
         $request = $this->linkMcpIdentityRequest($team_id, $link_mcp_identity_request, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
@@ -5066,13 +5066,13 @@ class IntegrationsApi
      * Link an MCP identity
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest $link_mcp_identity_request (required)
+     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest|null $link_mcp_identity_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linkMcpIdentity'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function linkMcpIdentityAsync($team_id, $link_mcp_identity_request, string $contentType = self::contentTypes['linkMcpIdentity'][0])
+    public function linkMcpIdentityAsync($team_id, $link_mcp_identity_request = null, string $contentType = self::contentTypes['linkMcpIdentity'][0])
     {
         return $this->linkMcpIdentityAsyncWithHttpInfo($team_id, $link_mcp_identity_request, $contentType)
             ->then(
@@ -5088,13 +5088,13 @@ class IntegrationsApi
      * Link an MCP identity
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest $link_mcp_identity_request (required)
+     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest|null $link_mcp_identity_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linkMcpIdentity'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function linkMcpIdentityAsyncWithHttpInfo($team_id, $link_mcp_identity_request, string $contentType = self::contentTypes['linkMcpIdentity'][0])
+    public function linkMcpIdentityAsyncWithHttpInfo($team_id, $link_mcp_identity_request = null, string $contentType = self::contentTypes['linkMcpIdentity'][0])
     {
         $request = $this->linkMcpIdentityRequest($team_id, $link_mcp_identity_request, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
@@ -5105,13 +5105,13 @@ class IntegrationsApi
      * Create request for operation 'linkMcpIdentity'
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest $link_mcp_identity_request (required)
+     * @param  \Reacon\Sdk\Model\LinkMcpIdentityRequest|null $link_mcp_identity_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linkMcpIdentity'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function linkMcpIdentityRequest($team_id, $link_mcp_identity_request, string $contentType = self::contentTypes['linkMcpIdentity'][0])
+    public function linkMcpIdentityRequest($team_id, $link_mcp_identity_request = null, string $contentType = self::contentTypes['linkMcpIdentity'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -5121,12 +5121,6 @@ class IntegrationsApi
             );
         }
 
-        // verify the required parameter 'link_mcp_identity_request' is set
-        if ($link_mcp_identity_request === null || (is_array($link_mcp_identity_request) && count($link_mcp_identity_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $link_mcp_identity_request when calling linkMcpIdentity'
-            );
-        }
 
 
         $resourcePath = '/v1/teams/{teamId}/integrations/mcp-identities';
@@ -6169,14 +6163,14 @@ class IntegrationsApi
      *
      * @param  string $team_id team_id (required)
      * @param  string $workflow_id workflow_id (required)
-     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest $preview_sheet_workflow_request preview_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest|null $preview_sheet_workflow_request preview_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\SheetWorkflowPreview|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function previewSheetWorkflow($team_id, $workflow_id, $preview_sheet_workflow_request, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
+    public function previewSheetWorkflow($team_id, $workflow_id, $preview_sheet_workflow_request = null, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
     {
         list($response) = $this->previewSheetWorkflowWithHttpInfo($team_id, $workflow_id, $preview_sheet_workflow_request, $contentType);
         return $response;
@@ -6189,14 +6183,14 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $workflow_id (required)
-     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest $preview_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest|null $preview_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\SheetWorkflowPreview|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function previewSheetWorkflowWithHttpInfo($team_id, $workflow_id, $preview_sheet_workflow_request, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
+    public function previewSheetWorkflowWithHttpInfo($team_id, $workflow_id, $preview_sheet_workflow_request = null, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
     {
         $request = $this->previewSheetWorkflowRequest($team_id, $workflow_id, $preview_sheet_workflow_request, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
@@ -6210,13 +6204,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $workflow_id (required)
-     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest $preview_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest|null $preview_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function previewSheetWorkflowAsync($team_id, $workflow_id, $preview_sheet_workflow_request, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
+    public function previewSheetWorkflowAsync($team_id, $workflow_id, $preview_sheet_workflow_request = null, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
     {
         return $this->previewSheetWorkflowAsyncWithHttpInfo($team_id, $workflow_id, $preview_sheet_workflow_request, $contentType)
             ->then(
@@ -6233,13 +6227,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $workflow_id (required)
-     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest $preview_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest|null $preview_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function previewSheetWorkflowAsyncWithHttpInfo($team_id, $workflow_id, $preview_sheet_workflow_request, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
+    public function previewSheetWorkflowAsyncWithHttpInfo($team_id, $workflow_id, $preview_sheet_workflow_request = null, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
     {
         $request = $this->previewSheetWorkflowRequest($team_id, $workflow_id, $preview_sheet_workflow_request, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
@@ -6251,13 +6245,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $workflow_id (required)
-     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest $preview_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\PreviewSheetWorkflowRequest|null $preview_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['previewSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function previewSheetWorkflowRequest($team_id, $workflow_id, $preview_sheet_workflow_request, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
+    public function previewSheetWorkflowRequest($team_id, $workflow_id, $preview_sheet_workflow_request = null, string $contentType = self::contentTypes['previewSheetWorkflow'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -6280,12 +6274,6 @@ class IntegrationsApi
             throw new \InvalidArgumentException('invalid length for "$workflow_id" when calling IntegrationsApi.previewSheetWorkflow, must be bigger than or equal to 36.');
         }
         
-        // verify the required parameter 'preview_sheet_workflow_request' is set
-        if ($preview_sheet_workflow_request === null || (is_array($preview_sheet_workflow_request) && count($preview_sheet_workflow_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $preview_sheet_workflow_request when calling previewSheetWorkflow'
-            );
-        }
 
 
         $resourcePath = '/v1/teams/{teamId}/integrations/spreadsheet-workflows/{workflowId}/preview';
@@ -6395,14 +6383,14 @@ class IntegrationsApi
      *
      * @param  string $team_id team_id (required)
      * @param  string $connection_id connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request queue_integration_lead_export_request (required)
+     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request queue_integration_lead_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueIntegrationLeadExport'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\IntegrationLeadExportResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function queueIntegrationLeadExport($team_id, $connection_id, $queue_integration_lead_export_request, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
+    public function queueIntegrationLeadExport($team_id, $connection_id, $queue_integration_lead_export_request = null, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
     {
         list($response) = $this->queueIntegrationLeadExportWithHttpInfo($team_id, $connection_id, $queue_integration_lead_export_request, $contentType);
         return $response;
@@ -6415,14 +6403,14 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request (required)
+     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueIntegrationLeadExport'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\IntegrationLeadExportResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function queueIntegrationLeadExportWithHttpInfo($team_id, $connection_id, $queue_integration_lead_export_request, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
+    public function queueIntegrationLeadExportWithHttpInfo($team_id, $connection_id, $queue_integration_lead_export_request = null, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
     {
         $request = $this->queueIntegrationLeadExportRequest($team_id, $connection_id, $queue_integration_lead_export_request, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
@@ -6436,13 +6424,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request (required)
+     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueIntegrationLeadExport'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function queueIntegrationLeadExportAsync($team_id, $connection_id, $queue_integration_lead_export_request, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
+    public function queueIntegrationLeadExportAsync($team_id, $connection_id, $queue_integration_lead_export_request = null, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
     {
         return $this->queueIntegrationLeadExportAsyncWithHttpInfo($team_id, $connection_id, $queue_integration_lead_export_request, $contentType)
             ->then(
@@ -6459,13 +6447,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request (required)
+     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueIntegrationLeadExport'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function queueIntegrationLeadExportAsyncWithHttpInfo($team_id, $connection_id, $queue_integration_lead_export_request, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
+    public function queueIntegrationLeadExportAsyncWithHttpInfo($team_id, $connection_id, $queue_integration_lead_export_request = null, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
     {
         $request = $this->queueIntegrationLeadExportRequest($team_id, $connection_id, $queue_integration_lead_export_request, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
@@ -6477,13 +6465,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request (required)
+     * @param  \Reacon\Sdk\Model\QueueIntegrationLeadExportRequest|null $queue_integration_lead_export_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueIntegrationLeadExport'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function queueIntegrationLeadExportRequest($team_id, $connection_id, $queue_integration_lead_export_request, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
+    public function queueIntegrationLeadExportRequest($team_id, $connection_id, $queue_integration_lead_export_request = null, string $contentType = self::contentTypes['queueIntegrationLeadExport'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -6500,12 +6488,6 @@ class IntegrationsApi
             );
         }
 
-        // verify the required parameter 'queue_integration_lead_export_request' is set
-        if ($queue_integration_lead_export_request === null || (is_array($queue_integration_lead_export_request) && count($queue_integration_lead_export_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $queue_integration_lead_export_request when calling queueIntegrationLeadExport'
-            );
-        }
 
 
         $resourcePath = '/v1/teams/{teamId}/integrations/connections/{connectionId}/export-leads';
@@ -6615,14 +6597,14 @@ class IntegrationsApi
      *
      * @param  string $team_id team_id (required)
      * @param  string $connection_id connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest $queue_notification_test_request queue_notification_test_request (required)
+     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest|null $queue_notification_test_request queue_notification_test_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueNotificationTest'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\QueuedIntegrationJobResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function queueNotificationTest($team_id, $connection_id, $queue_notification_test_request, string $contentType = self::contentTypes['queueNotificationTest'][0])
+    public function queueNotificationTest($team_id, $connection_id, $queue_notification_test_request = null, string $contentType = self::contentTypes['queueNotificationTest'][0])
     {
         list($response) = $this->queueNotificationTestWithHttpInfo($team_id, $connection_id, $queue_notification_test_request, $contentType);
         return $response;
@@ -6635,14 +6617,14 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest $queue_notification_test_request (required)
+     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest|null $queue_notification_test_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueNotificationTest'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\QueuedIntegrationJobResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function queueNotificationTestWithHttpInfo($team_id, $connection_id, $queue_notification_test_request, string $contentType = self::contentTypes['queueNotificationTest'][0])
+    public function queueNotificationTestWithHttpInfo($team_id, $connection_id, $queue_notification_test_request = null, string $contentType = self::contentTypes['queueNotificationTest'][0])
     {
         $request = $this->queueNotificationTestRequest($team_id, $connection_id, $queue_notification_test_request, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
@@ -6656,13 +6638,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest $queue_notification_test_request (required)
+     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest|null $queue_notification_test_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueNotificationTest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function queueNotificationTestAsync($team_id, $connection_id, $queue_notification_test_request, string $contentType = self::contentTypes['queueNotificationTest'][0])
+    public function queueNotificationTestAsync($team_id, $connection_id, $queue_notification_test_request = null, string $contentType = self::contentTypes['queueNotificationTest'][0])
     {
         return $this->queueNotificationTestAsyncWithHttpInfo($team_id, $connection_id, $queue_notification_test_request, $contentType)
             ->then(
@@ -6679,13 +6661,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest $queue_notification_test_request (required)
+     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest|null $queue_notification_test_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueNotificationTest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function queueNotificationTestAsyncWithHttpInfo($team_id, $connection_id, $queue_notification_test_request, string $contentType = self::contentTypes['queueNotificationTest'][0])
+    public function queueNotificationTestAsyncWithHttpInfo($team_id, $connection_id, $queue_notification_test_request = null, string $contentType = self::contentTypes['queueNotificationTest'][0])
     {
         $request = $this->queueNotificationTestRequest($team_id, $connection_id, $queue_notification_test_request, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
@@ -6697,13 +6679,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $connection_id (required)
-     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest $queue_notification_test_request (required)
+     * @param  \Reacon\Sdk\Model\QueueNotificationTestRequest|null $queue_notification_test_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['queueNotificationTest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function queueNotificationTestRequest($team_id, $connection_id, $queue_notification_test_request, string $contentType = self::contentTypes['queueNotificationTest'][0])
+    public function queueNotificationTestRequest($team_id, $connection_id, $queue_notification_test_request = null, string $contentType = self::contentTypes['queueNotificationTest'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -6720,12 +6702,6 @@ class IntegrationsApi
             );
         }
 
-        // verify the required parameter 'queue_notification_test_request' is set
-        if ($queue_notification_test_request === null || (is_array($queue_notification_test_request) && count($queue_notification_test_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $queue_notification_test_request when calling queueNotificationTest'
-            );
-        }
 
 
         $resourcePath = '/v1/teams/{teamId}/integrations/connections/{connectionId}/notification-test';
@@ -7275,14 +7251,14 @@ class IntegrationsApi
      *
      * @param  string $team_id team_id (required)
      * @param  string $workflow_id workflow_id (required)
-     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest $run_sheet_workflow_request run_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest|null $run_sheet_workflow_request run_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\QueuedIntegrationJobResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function runSheetWorkflow($team_id, $workflow_id, $run_sheet_workflow_request, string $contentType = self::contentTypes['runSheetWorkflow'][0])
+    public function runSheetWorkflow($team_id, $workflow_id, $run_sheet_workflow_request = null, string $contentType = self::contentTypes['runSheetWorkflow'][0])
     {
         list($response) = $this->runSheetWorkflowWithHttpInfo($team_id, $workflow_id, $run_sheet_workflow_request, $contentType);
         return $response;
@@ -7295,14 +7271,14 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $workflow_id (required)
-     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest $run_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest|null $run_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\QueuedIntegrationJobResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function runSheetWorkflowWithHttpInfo($team_id, $workflow_id, $run_sheet_workflow_request, string $contentType = self::contentTypes['runSheetWorkflow'][0])
+    public function runSheetWorkflowWithHttpInfo($team_id, $workflow_id, $run_sheet_workflow_request = null, string $contentType = self::contentTypes['runSheetWorkflow'][0])
     {
         $request = $this->runSheetWorkflowRequest($team_id, $workflow_id, $run_sheet_workflow_request, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
@@ -7316,13 +7292,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $workflow_id (required)
-     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest $run_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest|null $run_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function runSheetWorkflowAsync($team_id, $workflow_id, $run_sheet_workflow_request, string $contentType = self::contentTypes['runSheetWorkflow'][0])
+    public function runSheetWorkflowAsync($team_id, $workflow_id, $run_sheet_workflow_request = null, string $contentType = self::contentTypes['runSheetWorkflow'][0])
     {
         return $this->runSheetWorkflowAsyncWithHttpInfo($team_id, $workflow_id, $run_sheet_workflow_request, $contentType)
             ->then(
@@ -7339,13 +7315,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $workflow_id (required)
-     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest $run_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest|null $run_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function runSheetWorkflowAsyncWithHttpInfo($team_id, $workflow_id, $run_sheet_workflow_request, string $contentType = self::contentTypes['runSheetWorkflow'][0])
+    public function runSheetWorkflowAsyncWithHttpInfo($team_id, $workflow_id, $run_sheet_workflow_request = null, string $contentType = self::contentTypes['runSheetWorkflow'][0])
     {
         $request = $this->runSheetWorkflowRequest($team_id, $workflow_id, $run_sheet_workflow_request, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
@@ -7357,13 +7333,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $workflow_id (required)
-     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest $run_sheet_workflow_request (required)
+     * @param  \Reacon\Sdk\Model\RunSheetWorkflowRequest|null $run_sheet_workflow_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runSheetWorkflow'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function runSheetWorkflowRequest($team_id, $workflow_id, $run_sheet_workflow_request, string $contentType = self::contentTypes['runSheetWorkflow'][0])
+    public function runSheetWorkflowRequest($team_id, $workflow_id, $run_sheet_workflow_request = null, string $contentType = self::contentTypes['runSheetWorkflow'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -7386,12 +7362,6 @@ class IntegrationsApi
             throw new \InvalidArgumentException('invalid length for "$workflow_id" when calling IntegrationsApi.runSheetWorkflow, must be bigger than or equal to 36.');
         }
         
-        // verify the required parameter 'run_sheet_workflow_request' is set
-        if ($run_sheet_workflow_request === null || (is_array($run_sheet_workflow_request) && count($run_sheet_workflow_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $run_sheet_workflow_request when calling runSheetWorkflow'
-            );
-        }
 
 
         $resourcePath = '/v1/teams/{teamId}/integrations/spreadsheet-workflows/{workflowId}/run';
@@ -7700,14 +7670,14 @@ class IntegrationsApi
      * Start Attio authorization
      *
      * @param  string $team_id team_id (required)
-     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest $start_attio_o_auth_request start_attio_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest|null $start_attio_o_auth_request start_attio_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAttioOAuth'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\IntegrationOAuthStartResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function startAttioOAuth($team_id, $start_attio_o_auth_request, string $contentType = self::contentTypes['startAttioOAuth'][0])
+    public function startAttioOAuth($team_id, $start_attio_o_auth_request = null, string $contentType = self::contentTypes['startAttioOAuth'][0])
     {
         list($response) = $this->startAttioOAuthWithHttpInfo($team_id, $start_attio_o_auth_request, $contentType);
         return $response;
@@ -7719,14 +7689,14 @@ class IntegrationsApi
      * Start Attio authorization
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest $start_attio_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest|null $start_attio_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAttioOAuth'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\IntegrationOAuthStartResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function startAttioOAuthWithHttpInfo($team_id, $start_attio_o_auth_request, string $contentType = self::contentTypes['startAttioOAuth'][0])
+    public function startAttioOAuthWithHttpInfo($team_id, $start_attio_o_auth_request = null, string $contentType = self::contentTypes['startAttioOAuth'][0])
     {
         $request = $this->startAttioOAuthRequest($team_id, $start_attio_o_auth_request, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
@@ -7739,13 +7709,13 @@ class IntegrationsApi
      * Start Attio authorization
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest $start_attio_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest|null $start_attio_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAttioOAuth'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startAttioOAuthAsync($team_id, $start_attio_o_auth_request, string $contentType = self::contentTypes['startAttioOAuth'][0])
+    public function startAttioOAuthAsync($team_id, $start_attio_o_auth_request = null, string $contentType = self::contentTypes['startAttioOAuth'][0])
     {
         return $this->startAttioOAuthAsyncWithHttpInfo($team_id, $start_attio_o_auth_request, $contentType)
             ->then(
@@ -7761,13 +7731,13 @@ class IntegrationsApi
      * Start Attio authorization
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest $start_attio_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest|null $start_attio_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAttioOAuth'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startAttioOAuthAsyncWithHttpInfo($team_id, $start_attio_o_auth_request, string $contentType = self::contentTypes['startAttioOAuth'][0])
+    public function startAttioOAuthAsyncWithHttpInfo($team_id, $start_attio_o_auth_request = null, string $contentType = self::contentTypes['startAttioOAuth'][0])
     {
         $request = $this->startAttioOAuthRequest($team_id, $start_attio_o_auth_request, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
@@ -7778,13 +7748,13 @@ class IntegrationsApi
      * Create request for operation 'startAttioOAuth'
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest $start_attio_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartAttioOAuthRequest|null $start_attio_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startAttioOAuth'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function startAttioOAuthRequest($team_id, $start_attio_o_auth_request, string $contentType = self::contentTypes['startAttioOAuth'][0])
+    public function startAttioOAuthRequest($team_id, $start_attio_o_auth_request = null, string $contentType = self::contentTypes['startAttioOAuth'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -7794,12 +7764,6 @@ class IntegrationsApi
             );
         }
 
-        // verify the required parameter 'start_attio_o_auth_request' is set
-        if ($start_attio_o_auth_request === null || (is_array($start_attio_o_auth_request) && count($start_attio_o_auth_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $start_attio_o_auth_request when calling startAttioOAuth'
-            );
-        }
 
 
         $resourcePath = '/v1/teams/{teamId}/integrations/attio/oauth/start';
@@ -7900,14 +7864,14 @@ class IntegrationsApi
      * Start Google Sheets authorization
      *
      * @param  string $team_id team_id (required)
-     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest $start_google_sheets_o_auth_request start_google_sheets_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest|null $start_google_sheets_o_auth_request start_google_sheets_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGoogleSheetsOAuth'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\IntegrationOAuthStartResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function startGoogleSheetsOAuth($team_id, $start_google_sheets_o_auth_request, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
+    public function startGoogleSheetsOAuth($team_id, $start_google_sheets_o_auth_request = null, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
     {
         list($response) = $this->startGoogleSheetsOAuthWithHttpInfo($team_id, $start_google_sheets_o_auth_request, $contentType);
         return $response;
@@ -7919,14 +7883,14 @@ class IntegrationsApi
      * Start Google Sheets authorization
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest $start_google_sheets_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest|null $start_google_sheets_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGoogleSheetsOAuth'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\IntegrationOAuthStartResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function startGoogleSheetsOAuthWithHttpInfo($team_id, $start_google_sheets_o_auth_request, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
+    public function startGoogleSheetsOAuthWithHttpInfo($team_id, $start_google_sheets_o_auth_request = null, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
     {
         $request = $this->startGoogleSheetsOAuthRequest($team_id, $start_google_sheets_o_auth_request, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
@@ -7939,13 +7903,13 @@ class IntegrationsApi
      * Start Google Sheets authorization
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest $start_google_sheets_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest|null $start_google_sheets_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGoogleSheetsOAuth'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startGoogleSheetsOAuthAsync($team_id, $start_google_sheets_o_auth_request, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
+    public function startGoogleSheetsOAuthAsync($team_id, $start_google_sheets_o_auth_request = null, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
     {
         return $this->startGoogleSheetsOAuthAsyncWithHttpInfo($team_id, $start_google_sheets_o_auth_request, $contentType)
             ->then(
@@ -7961,13 +7925,13 @@ class IntegrationsApi
      * Start Google Sheets authorization
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest $start_google_sheets_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest|null $start_google_sheets_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGoogleSheetsOAuth'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startGoogleSheetsOAuthAsyncWithHttpInfo($team_id, $start_google_sheets_o_auth_request, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
+    public function startGoogleSheetsOAuthAsyncWithHttpInfo($team_id, $start_google_sheets_o_auth_request = null, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
     {
         $request = $this->startGoogleSheetsOAuthRequest($team_id, $start_google_sheets_o_auth_request, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
@@ -7978,13 +7942,13 @@ class IntegrationsApi
      * Create request for operation 'startGoogleSheetsOAuth'
      *
      * @param  string $team_id (required)
-     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest $start_google_sheets_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartGoogleSheetsOAuthRequest|null $start_google_sheets_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGoogleSheetsOAuth'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function startGoogleSheetsOAuthRequest($team_id, $start_google_sheets_o_auth_request, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
+    public function startGoogleSheetsOAuthRequest($team_id, $start_google_sheets_o_auth_request = null, string $contentType = self::contentTypes['startGoogleSheetsOAuth'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -7994,12 +7958,6 @@ class IntegrationsApi
             );
         }
 
-        // verify the required parameter 'start_google_sheets_o_auth_request' is set
-        if ($start_google_sheets_o_auth_request === null || (is_array($start_google_sheets_o_auth_request) && count($start_google_sheets_o_auth_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $start_google_sheets_o_auth_request when calling startGoogleSheetsOAuth'
-            );
-        }
 
 
         $resourcePath = '/v1/teams/{teamId}/integrations/google-sheets/oauth/start';
@@ -8101,14 +8059,14 @@ class IntegrationsApi
      *
      * @param  string $team_id team_id (required)
      * @param  string $provider provider (required)
-     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest $start_integration_o_auth_request start_integration_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest|null $start_integration_o_auth_request start_integration_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startIntegrationOAuth'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\IntegrationOAuthStartResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function startIntegrationOAuth($team_id, $provider, $start_integration_o_auth_request, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
+    public function startIntegrationOAuth($team_id, $provider, $start_integration_o_auth_request = null, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
     {
         list($response) = $this->startIntegrationOAuthWithHttpInfo($team_id, $provider, $start_integration_o_auth_request, $contentType);
         return $response;
@@ -8121,14 +8079,14 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $provider (required)
-     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest $start_integration_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest|null $start_integration_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startIntegrationOAuth'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\IntegrationOAuthStartResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function startIntegrationOAuthWithHttpInfo($team_id, $provider, $start_integration_o_auth_request, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
+    public function startIntegrationOAuthWithHttpInfo($team_id, $provider, $start_integration_o_auth_request = null, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
     {
         $request = $this->startIntegrationOAuthRequest($team_id, $provider, $start_integration_o_auth_request, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
@@ -8142,13 +8100,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $provider (required)
-     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest $start_integration_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest|null $start_integration_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startIntegrationOAuth'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startIntegrationOAuthAsync($team_id, $provider, $start_integration_o_auth_request, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
+    public function startIntegrationOAuthAsync($team_id, $provider, $start_integration_o_auth_request = null, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
     {
         return $this->startIntegrationOAuthAsyncWithHttpInfo($team_id, $provider, $start_integration_o_auth_request, $contentType)
             ->then(
@@ -8165,13 +8123,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $provider (required)
-     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest $start_integration_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest|null $start_integration_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startIntegrationOAuth'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startIntegrationOAuthAsyncWithHttpInfo($team_id, $provider, $start_integration_o_auth_request, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
+    public function startIntegrationOAuthAsyncWithHttpInfo($team_id, $provider, $start_integration_o_auth_request = null, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
     {
         $request = $this->startIntegrationOAuthRequest($team_id, $provider, $start_integration_o_auth_request, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
@@ -8183,13 +8141,13 @@ class IntegrationsApi
      *
      * @param  string $team_id (required)
      * @param  string $provider (required)
-     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest $start_integration_o_auth_request (required)
+     * @param  \Reacon\Sdk\Model\StartIntegrationOAuthRequest|null $start_integration_o_auth_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startIntegrationOAuth'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function startIntegrationOAuthRequest($team_id, $provider, $start_integration_o_auth_request, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
+    public function startIntegrationOAuthRequest($team_id, $provider, $start_integration_o_auth_request = null, string $contentType = self::contentTypes['startIntegrationOAuth'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -8206,12 +8164,6 @@ class IntegrationsApi
             );
         }
 
-        // verify the required parameter 'start_integration_o_auth_request' is set
-        if ($start_integration_o_auth_request === null || (is_array($start_integration_o_auth_request) && count($start_integration_o_auth_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $start_integration_o_auth_request when calling startIntegrationOAuth'
-            );
-        }
 
 
         $resourcePath = '/v1/teams/{teamId}/integrations/{provider}/oauth/start';
