@@ -135,7 +135,7 @@ class InsightsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
+     * @return \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
     public function getEmailInsights($email, string $contentType = self::contentTypes['getEmailInsights'][0])
     {
@@ -153,7 +153,7 @@ class InsightsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getEmailInsightsWithHttpInfo($email, string $contentType = self::contentTypes['getEmailInsights'][0])
     {

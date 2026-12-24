@@ -59,6 +59,7 @@ class MailImapCursor implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'last_uid' => 'float',
         'mailbox_path' => 'string',
+        'skipped' => '\Reacon\Sdk\Model\MailImapSkippedMessages',
         'uid_validity' => 'string'
     ];
 
@@ -72,6 +73,7 @@ class MailImapCursor implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'last_uid' => null,
         'mailbox_path' => null,
+        'skipped' => null,
         'uid_validity' => null
     ];
 
@@ -83,6 +85,7 @@ class MailImapCursor implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'last_uid' => false,
         'mailbox_path' => false,
+        'skipped' => false,
         'uid_validity' => false
     ];
 
@@ -174,6 +177,7 @@ class MailImapCursor implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'last_uid' => 'lastUid',
         'mailbox_path' => 'mailboxPath',
+        'skipped' => 'skipped',
         'uid_validity' => 'uidValidity'
     ];
 
@@ -185,6 +189,7 @@ class MailImapCursor implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'last_uid' => 'setLastUid',
         'mailbox_path' => 'setMailboxPath',
+        'skipped' => 'setSkipped',
         'uid_validity' => 'setUidValidity'
     ];
 
@@ -196,6 +201,7 @@ class MailImapCursor implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'last_uid' => 'getLastUid',
         'mailbox_path' => 'getMailboxPath',
+        'skipped' => 'getSkipped',
         'uid_validity' => 'getUidValidity'
     ];
 
@@ -258,6 +264,7 @@ class MailImapCursor implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('last_uid', $data ?? [], null);
         $this->setIfExists('mailbox_path', $data ?? [], null);
+        $this->setIfExists('skipped', $data ?? [], null);
         $this->setIfExists('uid_validity', $data ?? [], null);
     }
 
@@ -362,6 +369,33 @@ class MailImapCursor implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable mailbox_path cannot be null');
         }
         $this->container['mailbox_path'] = $mailbox_path;
+
+        return $this;
+    }
+
+    /**
+     * Gets skipped
+     *
+     * @return \Reacon\Sdk\Model\MailImapSkippedMessages|null
+     */
+    public function getSkipped()
+    {
+        return $this->container['skipped'];
+    }
+
+    /**
+     * Sets skipped
+     *
+     * @param \Reacon\Sdk\Model\MailImapSkippedMessages|null $skipped skipped
+     *
+     * @return self
+     */
+    public function setSkipped($skipped)
+    {
+        if (is_null($skipped)) {
+            throw new \InvalidArgumentException('non-nullable skipped cannot be null');
+        }
+        $this->container['skipped'] = $skipped;
 
         return $this;
     }
