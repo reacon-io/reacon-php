@@ -60,7 +60,8 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
         'code' => 'string',
         'message' => 'string',
         'outcome' => 'string',
-        'retry_after_ms' => 'float'
+        'retry_after_ms' => 'float',
+        'scope' => 'string'
     ];
 
     /**
@@ -74,7 +75,8 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
         'code' => null,
         'message' => null,
         'outcome' => null,
-        'retry_after_ms' => null
+        'retry_after_ms' => null,
+        'scope' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
         'code' => false,
         'message' => false,
         'outcome' => false,
-        'retry_after_ms' => false
+        'retry_after_ms' => false,
+        'scope' => false
     ];
 
     /**
@@ -178,7 +181,8 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
         'code' => 'code',
         'message' => 'message',
         'outcome' => 'outcome',
-        'retry_after_ms' => 'retryAfterMs'
+        'retry_after_ms' => 'retryAfterMs',
+        'scope' => 'scope'
     ];
 
     /**
@@ -190,7 +194,8 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
         'code' => 'setCode',
         'message' => 'setMessage',
         'outcome' => 'setOutcome',
-        'retry_after_ms' => 'setRetryAfterMs'
+        'retry_after_ms' => 'setRetryAfterMs',
+        'scope' => 'setScope'
     ];
 
     /**
@@ -202,7 +207,8 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
         'code' => 'getCode',
         'message' => 'getMessage',
         'outcome' => 'getOutcome',
-        'retry_after_ms' => 'getRetryAfterMs'
+        'retry_after_ms' => 'getRetryAfterMs',
+        'scope' => 'getScope'
     ];
 
     /**
@@ -247,6 +253,7 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
     }
 
     public const OUTCOME_TEMPORARY_FAILURE = 'temporary_failure';
+    public const SCOPE_SENDER = 'sender';
 
     /**
      * Gets allowable values of the enum
@@ -257,6 +264,18 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
     {
         return [
             self::OUTCOME_TEMPORARY_FAILURE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getScopeAllowableValues()
+    {
+        return [
+            self::SCOPE_SENDER,
         ];
     }
 
@@ -279,6 +298,7 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('outcome', $data ?? [], null);
         $this->setIfExists('retry_after_ms', $data ?? [], null);
+        $this->setIfExists('scope', $data ?? [], null);
     }
 
     /**
@@ -322,6 +342,15 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'outcome', must be one of '%s'",
                 $this->container['outcome'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getScopeAllowableValues();
+        if (!is_null($this->container['scope']) && !in_array($this->container['scope'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'scope', must be one of '%s'",
+                $this->container['scope'],
                 implode("', '", $allowedValues)
             );
         }
@@ -455,6 +484,43 @@ class MailConversationEntryLastErrorAnyOf implements ModelInterface, ArrayAccess
             throw new \InvalidArgumentException('non-nullable retry_after_ms cannot be null');
         }
         $this->container['retry_after_ms'] = $retry_after_ms;
+
+        return $this;
+    }
+
+    /**
+     * Gets scope
+     *
+     * @return string|null
+     */
+    public function getScope()
+    {
+        return $this->container['scope'];
+    }
+
+    /**
+     * Sets scope
+     *
+     * @param string|null $scope `sender`: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
+     *
+     * @return self
+     */
+    public function setScope($scope)
+    {
+        if (is_null($scope)) {
+            throw new \InvalidArgumentException('non-nullable scope cannot be null');
+        }
+        $allowedValues = $this->getScopeAllowableValues();
+        if (!in_array($scope, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'scope', must be one of '%s'",
+                    $scope,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['scope'] = $scope;
 
         return $this;
     }

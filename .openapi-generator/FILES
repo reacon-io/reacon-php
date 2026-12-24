@@ -280,6 +280,8 @@ lib/Model/MailGetTrackingDomainResponse200Domain.php
 lib/Model/MailGetWebhooksResponse200.php
 lib/Model/MailGetWebhooksResponse200SubscriptionsInner.php
 lib/Model/MailImapCursor.php
+lib/Model/MailImapSkippedMessages.php
+lib/Model/MailImapSkippedMessagesRecentInner.php
 lib/Model/MailInboxMessageRecord.php
 lib/Model/MailMailAddress.php
 lib/Model/MailMailAttachmentReference.php
