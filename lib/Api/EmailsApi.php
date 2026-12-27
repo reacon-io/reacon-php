@@ -328,7 +328,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Reacon\Sdk\Model\EmailMentionsPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
+     * @return \Reacon\Sdk\Model\EmailMentionsPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\InsightsRequiredError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
     public function listEmailMentions($email, $limit = null, $cursor = null, $x_reacon_limit = null, $x_reacon_cursor = null, string $contentType = self::contentTypes['listEmailMentions'][0])
     {
@@ -350,7 +350,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Reacon\Sdk\Model\EmailMentionsPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Reacon\Sdk\Model\EmailMentionsPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\InsightsRequiredError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailMentionsWithHttpInfo($email, $limit = null, $cursor = null, $x_reacon_limit = null, $x_reacon_cursor = null, string $contentType = self::contentTypes['listEmailMentions'][0])
     {
@@ -429,8 +429,8 @@ class EmailsApi
             );
         }
 
-        if ($limit !== null && $limit > 500) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling EmailsApi.listEmailMentions, must be smaller than or equal to 500.');
+        if ($limit !== null && $limit > 50) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling EmailsApi.listEmailMentions, must be smaller than or equal to 50.');
         }
         if ($limit !== null && $limit < 1) {
             throw new \InvalidArgumentException('invalid value for "$limit" when calling EmailsApi.listEmailMentions, must be bigger than or equal to 1.');
@@ -562,7 +562,6 @@ class EmailsApi
      * @param  int|null $limit limit (optional)
      * @param  int|null $offset offset (optional)
      * @param  string|null $cursor cursor (optional)
-     * @param  int|null $sources_limit sources_limit (optional)
      * @param  string|null $only_if_free only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -572,9 +571,9 @@ class EmailsApi
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function listEmails($domain, $limit = null, $offset = null, $cursor = null, $sources_limit = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
+    public function listEmails($domain, $limit = null, $offset = null, $cursor = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
     {
-        list($response) = $this->listEmailsWithHttpInfo($domain, $limit, $offset, $cursor, $sources_limit, $only_if_free, $x_reacon_cursor, $x_reacon_limit, $contentType);
+        list($response) = $this->listEmailsWithHttpInfo($domain, $limit, $offset, $cursor, $only_if_free, $x_reacon_cursor, $x_reacon_limit, $contentType);
         return $response;
     }
 
@@ -587,7 +586,6 @@ class EmailsApi
      * @param  int|null $limit (optional)
      * @param  int|null $offset (optional)
      * @param  string|null $cursor (optional)
-     * @param  int|null $sources_limit (optional)
      * @param  string|null $only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -597,9 +595,9 @@ class EmailsApi
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listEmailsWithHttpInfo($domain, $limit = null, $offset = null, $cursor = null, $sources_limit = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
+    public function listEmailsWithHttpInfo($domain, $limit = null, $offset = null, $cursor = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
     {
-        $request = $this->listEmailsRequest($domain, $limit, $offset, $cursor, $sources_limit, $only_if_free, $x_reacon_cursor, $x_reacon_limit, $contentType);
+        $request = $this->listEmailsRequest($domain, $limit, $offset, $cursor, $only_if_free, $x_reacon_cursor, $x_reacon_limit, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
         return \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\EmailPage');
     }
@@ -613,7 +611,6 @@ class EmailsApi
      * @param  int|null $limit (optional)
      * @param  int|null $offset (optional)
      * @param  string|null $cursor (optional)
-     * @param  int|null $sources_limit (optional)
      * @param  string|null $only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -622,9 +619,9 @@ class EmailsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listEmailsAsync($domain, $limit = null, $offset = null, $cursor = null, $sources_limit = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
+    public function listEmailsAsync($domain, $limit = null, $offset = null, $cursor = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
     {
-        return $this->listEmailsAsyncWithHttpInfo($domain, $limit, $offset, $cursor, $sources_limit, $only_if_free, $x_reacon_cursor, $x_reacon_limit, $contentType)
+        return $this->listEmailsAsyncWithHttpInfo($domain, $limit, $offset, $cursor, $only_if_free, $x_reacon_cursor, $x_reacon_limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -641,7 +638,6 @@ class EmailsApi
      * @param  int|null $limit (optional)
      * @param  int|null $offset (optional)
      * @param  string|null $cursor (optional)
-     * @param  int|null $sources_limit (optional)
      * @param  string|null $only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -650,9 +646,9 @@ class EmailsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listEmailsAsyncWithHttpInfo($domain, $limit = null, $offset = null, $cursor = null, $sources_limit = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
+    public function listEmailsAsyncWithHttpInfo($domain, $limit = null, $offset = null, $cursor = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
     {
-        $request = $this->listEmailsRequest($domain, $limit, $offset, $cursor, $sources_limit, $only_if_free, $x_reacon_cursor, $x_reacon_limit, $contentType);
+        $request = $this->listEmailsRequest($domain, $limit, $offset, $cursor, $only_if_free, $x_reacon_cursor, $x_reacon_limit, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
             ->then(static fn ($response) => \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\EmailPage'));
     }
@@ -664,7 +660,6 @@ class EmailsApi
      * @param  int|null $limit (optional)
      * @param  int|null $offset (optional)
      * @param  string|null $cursor (optional)
-     * @param  int|null $sources_limit (optional)
      * @param  string|null $only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -673,7 +668,7 @@ class EmailsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listEmailsRequest($domain, $limit = null, $offset = null, $cursor = null, $sources_limit = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
+    public function listEmailsRequest($domain, $limit = null, $offset = null, $cursor = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
     {
 
         // verify the required parameter 'domain' is set
@@ -695,13 +690,6 @@ class EmailsApi
         }
         
 
-        if ($sources_limit !== null && $sources_limit > 50) {
-            throw new \InvalidArgumentException('invalid value for "$sources_limit" when calling EmailsApi.listEmails, must be smaller than or equal to 50.');
-        }
-        if ($sources_limit !== null && $sources_limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$sources_limit" when calling EmailsApi.listEmails, must be bigger than or equal to 1.');
-        }
-        
 
 
         if ($x_reacon_limit !== null && $x_reacon_limit > 500) {
@@ -751,15 +739,6 @@ class EmailsApi
             $cursor,
             'cursor', // param base name
             'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $sources_limit,
-            'sourcesLimit', // param base name
-            'integer', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -853,17 +832,16 @@ class EmailsApi
      * Reveal an email profile
      *
      * @param  string $email email (required)
-     * @param  int|null $limit limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function revealEmail($email, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmail'][0])
+    public function revealEmail($email, $limit = null, string $contentType = self::contentTypes['revealEmail'][0])
     {
-        list($response) = $this->revealEmailWithHttpInfo($email, $limit, $x_reacon_limit, $contentType);
+        list($response) = $this->revealEmailWithHttpInfo($email, $limit, $contentType);
         return $response;
     }
 
@@ -873,17 +851,16 @@ class EmailsApi
      * Reveal an email profile
      *
      * @param  string $email (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function revealEmailWithHttpInfo($email, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmail'][0])
+    public function revealEmailWithHttpInfo($email, $limit = null, string $contentType = self::contentTypes['revealEmail'][0])
     {
-        $request = $this->revealEmailRequest($email, $limit, $x_reacon_limit, $contentType);
+        $request = $this->revealEmailRequest($email, $limit, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
         return \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\EmailRevealResponse');
     }
@@ -894,16 +871,15 @@ class EmailsApi
      * Reveal an email profile
      *
      * @param  string $email (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revealEmailAsync($email, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmail'][0])
+    public function revealEmailAsync($email, $limit = null, string $contentType = self::contentTypes['revealEmail'][0])
     {
-        return $this->revealEmailAsyncWithHttpInfo($email, $limit, $x_reacon_limit, $contentType)
+        return $this->revealEmailAsyncWithHttpInfo($email, $limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -917,16 +893,15 @@ class EmailsApi
      * Reveal an email profile
      *
      * @param  string $email (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revealEmailAsyncWithHttpInfo($email, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmail'][0])
+    public function revealEmailAsyncWithHttpInfo($email, $limit = null, string $contentType = self::contentTypes['revealEmail'][0])
     {
-        $request = $this->revealEmailRequest($email, $limit, $x_reacon_limit, $contentType);
+        $request = $this->revealEmailRequest($email, $limit, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
             ->then(static fn ($response) => \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\EmailRevealResponse'));
     }
@@ -935,14 +910,13 @@ class EmailsApi
      * Create request for operation 'revealEmail'
      *
      * @param  string $email (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function revealEmailRequest($email, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmail'][0])
+    public function revealEmailRequest($email, $limit = null, string $contentType = self::contentTypes['revealEmail'][0])
     {
 
         // verify the required parameter 'email' is set
@@ -952,20 +926,7 @@ class EmailsApi
             );
         }
 
-        if ($limit !== null && $limit > 500) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling EmailsApi.revealEmail, must be smaller than or equal to 500.');
-        }
-        if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling EmailsApi.revealEmail, must be bigger than or equal to 1.');
-        }
-        
-        if ($x_reacon_limit !== null && $x_reacon_limit > 500) {
-            throw new \InvalidArgumentException('invalid value for "$x_reacon_limit" when calling EmailsApi.revealEmail, must be smaller than or equal to 500.');
-        }
-        if ($x_reacon_limit !== null && $x_reacon_limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$x_reacon_limit" when calling EmailsApi.revealEmail, must be bigger than or equal to 1.');
-        }
-        
+
 
         $resourcePath = '/v1/emails/{email}';
         $formParams = [];
@@ -984,10 +945,6 @@ class EmailsApi
             false // required
         ) ?? []);
 
-        // header params
-        if ($x_reacon_limit !== null) {
-            $headerParams['x-reacon-limit'] = ObjectSerializer::toHeaderValue($x_reacon_limit);
-        }
 
         // path params
         if ($email !== null) {
@@ -1067,17 +1024,16 @@ class EmailsApi
      * Reveal an email profile by ID
      *
      * @param  string $id id (required)
-     * @param  int|null $limit limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function revealEmailById($id, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
+    public function revealEmailById($id, $limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
     {
-        list($response) = $this->revealEmailByIdWithHttpInfo($id, $limit, $x_reacon_limit, $contentType);
+        list($response) = $this->revealEmailByIdWithHttpInfo($id, $limit, $contentType);
         return $response;
     }
 
@@ -1087,17 +1043,16 @@ class EmailsApi
      * Reveal an email profile by ID
      *
      * @param  string $id (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function revealEmailByIdWithHttpInfo($id, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
+    public function revealEmailByIdWithHttpInfo($id, $limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
     {
-        $request = $this->revealEmailByIdRequest($id, $limit, $x_reacon_limit, $contentType);
+        $request = $this->revealEmailByIdRequest($id, $limit, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
         return \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\EmailRevealResponse');
     }
@@ -1108,16 +1063,15 @@ class EmailsApi
      * Reveal an email profile by ID
      *
      * @param  string $id (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revealEmailByIdAsync($id, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
+    public function revealEmailByIdAsync($id, $limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
     {
-        return $this->revealEmailByIdAsyncWithHttpInfo($id, $limit, $x_reacon_limit, $contentType)
+        return $this->revealEmailByIdAsyncWithHttpInfo($id, $limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1131,16 +1085,15 @@ class EmailsApi
      * Reveal an email profile by ID
      *
      * @param  string $id (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revealEmailByIdAsyncWithHttpInfo($id, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
+    public function revealEmailByIdAsyncWithHttpInfo($id, $limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
     {
-        $request = $this->revealEmailByIdRequest($id, $limit, $x_reacon_limit, $contentType);
+        $request = $this->revealEmailByIdRequest($id, $limit, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
             ->then(static fn ($response) => \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\EmailRevealResponse'));
     }
@@ -1149,14 +1102,13 @@ class EmailsApi
      * Create request for operation 'revealEmailById'
      *
      * @param  string $id (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Ignored, removed in the next release. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function revealEmailByIdRequest($id, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
+    public function revealEmailByIdRequest($id, $limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -1166,20 +1118,7 @@ class EmailsApi
             );
         }
 
-        if ($limit !== null && $limit > 500) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling EmailsApi.revealEmailById, must be smaller than or equal to 500.');
-        }
-        if ($limit !== null && $limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling EmailsApi.revealEmailById, must be bigger than or equal to 1.');
-        }
-        
-        if ($x_reacon_limit !== null && $x_reacon_limit > 500) {
-            throw new \InvalidArgumentException('invalid value for "$x_reacon_limit" when calling EmailsApi.revealEmailById, must be smaller than or equal to 500.');
-        }
-        if ($x_reacon_limit !== null && $x_reacon_limit < 1) {
-            throw new \InvalidArgumentException('invalid value for "$x_reacon_limit" when calling EmailsApi.revealEmailById, must be bigger than or equal to 1.');
-        }
-        
+
 
         $resourcePath = '/v1/emails/id/{id}';
         $formParams = [];
@@ -1198,10 +1137,6 @@ class EmailsApi
             false // required
         ) ?? []);
 
-        // header params
-        if ($x_reacon_limit !== null) {
-            $headerParams['x-reacon-limit'] = ObjectSerializer::toHeaderValue($x_reacon_limit);
-        }
 
         // path params
         if ($id !== null) {

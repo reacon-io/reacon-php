@@ -60,8 +60,11 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
         'domain' => 'string',
         'email' => 'string',
         'email_moved' => 'bool',
+        'excerpt' => 'string',
+        'first_seen' => 'string',
         'index' => 'int',
         'kind' => 'string',
+        'last_seen' => 'string',
         'source_type' => 'string',
         'source_url' => 'string',
         'total' => 'int'
@@ -78,8 +81,11 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
         'domain' => null,
         'email' => null,
         'email_moved' => null,
+        'excerpt' => null,
+        'first_seen' => null,
         'index' => null,
         'kind' => null,
+        'last_seen' => null,
         'source_type' => null,
         'source_url' => null,
         'total' => null
@@ -94,8 +100,11 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
         'domain' => false,
         'email' => false,
         'email_moved' => false,
+        'excerpt' => false,
+        'first_seen' => false,
         'index' => false,
         'kind' => false,
+        'last_seen' => false,
         'source_type' => false,
         'source_url' => false,
         'total' => false
@@ -190,8 +199,11 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
         'domain' => 'domain',
         'email' => 'email',
         'email_moved' => 'emailMoved',
+        'excerpt' => 'excerpt',
+        'first_seen' => 'firstSeen',
         'index' => 'index',
         'kind' => 'kind',
+        'last_seen' => 'lastSeen',
         'source_type' => 'sourceType',
         'source_url' => 'sourceUrl',
         'total' => 'total'
@@ -206,8 +218,11 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
         'domain' => 'setDomain',
         'email' => 'setEmail',
         'email_moved' => 'setEmailMoved',
+        'excerpt' => 'setExcerpt',
+        'first_seen' => 'setFirstSeen',
         'index' => 'setIndex',
         'kind' => 'setKind',
+        'last_seen' => 'setLastSeen',
         'source_type' => 'setSourceType',
         'source_url' => 'setSourceUrl',
         'total' => 'setTotal'
@@ -222,8 +237,11 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
         'domain' => 'getDomain',
         'email' => 'getEmail',
         'email_moved' => 'getEmailMoved',
+        'excerpt' => 'getExcerpt',
+        'first_seen' => 'getFirstSeen',
         'index' => 'getIndex',
         'kind' => 'getKind',
+        'last_seen' => 'getLastSeen',
         'source_type' => 'getSourceType',
         'source_url' => 'getSourceUrl',
         'total' => 'getTotal'
@@ -289,8 +307,11 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('domain', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('email_moved', $data ?? [], null);
+        $this->setIfExists('excerpt', $data ?? [], null);
+        $this->setIfExists('first_seen', $data ?? [], null);
         $this->setIfExists('index', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
+        $this->setIfExists('last_seen', $data ?? [], null);
         $this->setIfExists('source_type', $data ?? [], null);
         $this->setIfExists('source_url', $data ?? [], null);
         $this->setIfExists('total', $data ?? [], null);
@@ -332,11 +353,17 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
         if ($this->container['email_moved'] === null) {
             $invalidProperties[] = "'email_moved' can't be null";
         }
+        if ($this->container['first_seen'] === null) {
+            $invalidProperties[] = "'first_seen' can't be null";
+        }
         if ($this->container['index'] === null) {
             $invalidProperties[] = "'index' can't be null";
         }
         if ($this->container['kind'] === null) {
             $invalidProperties[] = "'kind' can't be null";
+        }
+        if ($this->container['last_seen'] === null) {
+            $invalidProperties[] = "'last_seen' can't be null";
         }
         if ($this->container['source_type'] === null) {
             $invalidProperties[] = "'source_type' can't be null";
@@ -444,6 +471,60 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets excerpt
+     *
+     * @return string|null
+     */
+    public function getExcerpt()
+    {
+        return $this->container['excerpt'];
+    }
+
+    /**
+     * Sets excerpt
+     *
+     * @param string|null $excerpt excerpt
+     *
+     * @return self
+     */
+    public function setExcerpt($excerpt)
+    {
+        if (is_null($excerpt)) {
+            throw new \InvalidArgumentException('non-nullable excerpt cannot be null');
+        }
+        $this->container['excerpt'] = $excerpt;
+
+        return $this;
+    }
+
+    /**
+     * Gets first_seen
+     *
+     * @return string
+     */
+    public function getFirstSeen()
+    {
+        return $this->container['first_seen'];
+    }
+
+    /**
+     * Sets first_seen
+     *
+     * @param string $first_seen first_seen
+     *
+     * @return self
+     */
+    public function setFirstSeen($first_seen)
+    {
+        if (is_null($first_seen)) {
+            throw new \InvalidArgumentException('non-nullable first_seen cannot be null');
+        }
+        $this->container['first_seen'] = $first_seen;
+
+        return $this;
+    }
+
+    /**
      * Gets index
      *
      * @return int
@@ -493,6 +574,33 @@ class InsightMentionExtractedEvent implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable kind cannot be null');
         }
         $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_seen
+     *
+     * @return string
+     */
+    public function getLastSeen()
+    {
+        return $this->container['last_seen'];
+    }
+
+    /**
+     * Sets last_seen
+     *
+     * @param string $last_seen last_seen
+     *
+     * @return self
+     */
+    public function setLastSeen($last_seen)
+    {
+        if (is_null($last_seen)) {
+            throw new \InvalidArgumentException('non-nullable last_seen cannot be null');
+        }
+        $this->container['last_seen'] = $last_seen;
 
         return $this;
     }

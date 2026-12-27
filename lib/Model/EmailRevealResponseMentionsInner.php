@@ -1,6 +1,6 @@
 <?php
 /**
- * EmailPageResultsInnerSourcesInner
+ * EmailRevealResponseMentionsInner
  *
  * PHP version 8.1
  *
@@ -32,7 +32,7 @@ use \ArrayAccess;
 use \Reacon\Sdk\ObjectSerializer;
 
 /**
- * EmailPageResultsInnerSourcesInner Class Doc Comment
+ * EmailRevealResponseMentionsInner Class Doc Comment
  *
  * @category Class
  * @package  Reacon\Sdk
@@ -40,7 +40,7 @@ use \Reacon\Sdk\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class EmailPageResultsInnerSourcesInner implements ModelInterface, ArrayAccess, \JsonSerializable
+class EmailRevealResponseMentionsInner implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -49,7 +49,7 @@ class EmailPageResultsInnerSourcesInner implements ModelInterface, ArrayAccess, 
      *
      * @var string
      */
-    protected static $openAPIModelName = 'EmailPage_results_inner_sources_inner';
+    protected static $openAPIModelName = 'EmailRevealResponse_mentions_inner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
