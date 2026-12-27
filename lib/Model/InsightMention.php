@@ -60,6 +60,7 @@ class InsightMention implements ModelInterface, ArrayAccess, \JsonSerializable
         'domain' => 'string',
         'email_moved' => 'bool',
         'error' => 'string',
+        'excerpt' => 'string',
         'first_seen' => 'string',
         'insight' => '\Reacon\Sdk\Model\PersonInsight',
         'last_seen' => 'string',
@@ -78,6 +79,7 @@ class InsightMention implements ModelInterface, ArrayAccess, \JsonSerializable
         'domain' => null,
         'email_moved' => null,
         'error' => null,
+        'excerpt' => null,
         'first_seen' => null,
         'insight' => null,
         'last_seen' => null,
@@ -94,6 +96,7 @@ class InsightMention implements ModelInterface, ArrayAccess, \JsonSerializable
         'domain' => false,
         'email_moved' => false,
         'error' => false,
+        'excerpt' => false,
         'first_seen' => false,
         'insight' => false,
         'last_seen' => false,
@@ -190,6 +193,7 @@ class InsightMention implements ModelInterface, ArrayAccess, \JsonSerializable
         'domain' => 'domain',
         'email_moved' => 'emailMoved',
         'error' => 'error',
+        'excerpt' => 'excerpt',
         'first_seen' => 'firstSeen',
         'insight' => 'insight',
         'last_seen' => 'lastSeen',
@@ -206,6 +210,7 @@ class InsightMention implements ModelInterface, ArrayAccess, \JsonSerializable
         'domain' => 'setDomain',
         'email_moved' => 'setEmailMoved',
         'error' => 'setError',
+        'excerpt' => 'setExcerpt',
         'first_seen' => 'setFirstSeen',
         'insight' => 'setInsight',
         'last_seen' => 'setLastSeen',
@@ -222,6 +227,7 @@ class InsightMention implements ModelInterface, ArrayAccess, \JsonSerializable
         'domain' => 'getDomain',
         'email_moved' => 'getEmailMoved',
         'error' => 'getError',
+        'excerpt' => 'getExcerpt',
         'first_seen' => 'getFirstSeen',
         'insight' => 'getInsight',
         'last_seen' => 'getLastSeen',
@@ -289,6 +295,7 @@ class InsightMention implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('domain', $data ?? [], null);
         $this->setIfExists('email_moved', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
+        $this->setIfExists('excerpt', $data ?? [], null);
         $this->setIfExists('first_seen', $data ?? [], null);
         $this->setIfExists('insight', $data ?? [], null);
         $this->setIfExists('last_seen', $data ?? [], null);
@@ -433,6 +440,33 @@ class InsightMention implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable error cannot be null');
         }
         $this->container['error'] = $error;
+
+        return $this;
+    }
+
+    /**
+     * Gets excerpt
+     *
+     * @return string|null
+     */
+    public function getExcerpt()
+    {
+        return $this->container['excerpt'];
+    }
+
+    /**
+     * Sets excerpt
+     *
+     * @param string|null $excerpt excerpt
+     *
+     * @return self
+     */
+    public function setExcerpt($excerpt)
+    {
+        if (is_null($excerpt)) {
+            throw new \InvalidArgumentException('non-nullable excerpt cannot be null');
+        }
+        $this->container['excerpt'] = $excerpt;
 
         return $this;
     }
