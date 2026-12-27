@@ -72,6 +72,8 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'position' => 'string',
         'revealed' => 'bool',
         'score' => 'float',
+        'sources' => '\Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]',
+        'sources_next_cursor' => 'string',
         'status' => 'string',
         'updated_at' => 'string'
     ];
@@ -99,6 +101,8 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'position' => null,
         'revealed' => null,
         'score' => null,
+        'sources' => null,
+        'sources_next_cursor' => null,
         'status' => null,
         'updated_at' => null
     ];
@@ -124,6 +128,8 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'position' => true,
         'revealed' => false,
         'score' => false,
+        'sources' => false,
+        'sources_next_cursor' => true,
         'status' => false,
         'updated_at' => false
     ];
@@ -229,6 +235,8 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'position' => 'position',
         'revealed' => 'revealed',
         'score' => 'score',
+        'sources' => 'sources',
+        'sources_next_cursor' => 'sourcesNextCursor',
         'status' => 'status',
         'updated_at' => 'updated_at'
     ];
@@ -254,6 +262,8 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'position' => 'setPosition',
         'revealed' => 'setRevealed',
         'score' => 'setScore',
+        'sources' => 'setSources',
+        'sources_next_cursor' => 'setSourcesNextCursor',
         'status' => 'setStatus',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -279,6 +289,8 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'position' => 'getPosition',
         'revealed' => 'getRevealed',
         'score' => 'getScore',
+        'sources' => 'getSources',
+        'sources_next_cursor' => 'getSourcesNextCursor',
         'status' => 'getStatus',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -355,6 +367,8 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('position', $data ?? [], null);
         $this->setIfExists('revealed', $data ?? [], null);
         $this->setIfExists('score', $data ?? [], null);
+        $this->setIfExists('sources', $data ?? [], null);
+        $this->setIfExists('sources_next_cursor', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -885,6 +899,71 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable score cannot be null');
         }
         $this->container['score'] = $score;
+
+        return $this;
+    }
+
+    /**
+     * Gets sources
+     *
+     * @return \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]|null
+     * @deprecated
+     */
+    public function getSources()
+    {
+        return $this->container['sources'];
+    }
+
+    /**
+     * Sets sources
+     *
+     * @param \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]|null $sources Always an empty list. Use listEmailMentions for the sources.
+     *
+     * @return self
+     * @deprecated
+     */
+    public function setSources($sources)
+    {
+        if (is_null($sources)) {
+            throw new \InvalidArgumentException('non-nullable sources cannot be null');
+        }
+        $this->container['sources'] = $sources;
+
+        return $this;
+    }
+
+    /**
+     * Gets sources_next_cursor
+     *
+     * @return string|null
+     * @deprecated
+     */
+    public function getSourcesNextCursor()
+    {
+        return $this->container['sources_next_cursor'];
+    }
+
+    /**
+     * Sets sources_next_cursor
+     *
+     * @param string|null $sources_next_cursor Always null.
+     *
+     * @return self
+     * @deprecated
+     */
+    public function setSourcesNextCursor($sources_next_cursor)
+    {
+        if (is_null($sources_next_cursor)) {
+            array_push($this->openAPINullablesSetToNull, 'sources_next_cursor');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sources_next_cursor', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['sources_next_cursor'] = $sources_next_cursor;
 
         return $this;
     }

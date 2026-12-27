@@ -57,7 +57,7 @@ class EmailRevealResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $openAPITypes = [
-        'mentions' => '\Reacon\Sdk\Model\EmailRevealResponseMentionsInner[]',
+        'mentions' => '\Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]',
         'profile' => '\Reacon\Sdk\Model\EmailRevealResponseProfile'
     ];
 
@@ -281,6 +281,9 @@ class EmailRevealResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
+        if ($this->container['mentions'] === null) {
+            $invalidProperties[] = "'mentions' can't be null";
+        }
         if ($this->container['profile'] === null) {
             $invalidProperties[] = "'profile' can't be null";
         }
@@ -302,7 +305,7 @@ class EmailRevealResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets mentions
      *
-     * @return \Reacon\Sdk\Model\EmailRevealResponseMentionsInner[]|null
+     * @return \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]
      * @deprecated
      */
     public function getMentions()
@@ -313,7 +316,7 @@ class EmailRevealResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets mentions
      *
-     * @param \Reacon\Sdk\Model\EmailRevealResponseMentionsInner[]|null $mentions No longer returned, removed in the next release. Use listEmailMentions.
+     * @param \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[] $mentions Always an empty list. Use listEmailMentions for the sources.
      *
      * @return self
      * @deprecated
