@@ -95,8 +95,8 @@ lib/Model/EmailNotFoundError.php
 lib/Model/EmailNotFoundErrorError.php
 lib/Model/EmailPage.php
 lib/Model/EmailPageResultsInner.php
+lib/Model/EmailPageResultsInnerSourcesInner.php
 lib/Model/EmailRevealResponse.php
-lib/Model/EmailRevealResponseMentionsInner.php
 lib/Model/EmailRevealResponseProfile.php
 lib/Model/ExcelWorkbookInspectionResponse.php
 lib/Model/ExcelWorkbookInspectionResponseInspection.php
@@ -139,7 +139,6 @@ lib/Model/InsightRole.php
 lib/Model/InsightSocialProfile.php
 lib/Model/InsightSource.php
 lib/Model/InsightStartedEvent.php
-lib/Model/InsightsRequiredError.php
 lib/Model/InsightsResponse.php
 lib/Model/InspectCodaTableRequest.php
 lib/Model/InspectExcelWorkbookRequest.php
