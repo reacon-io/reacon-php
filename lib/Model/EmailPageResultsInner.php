@@ -69,7 +69,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => 'string',
         'last_seen' => 'string',
         'linkedin' => 'string',
+        'linkedin_known' => 'bool',
         'position' => 'string',
+        'position_known' => 'bool',
         'revealed' => 'bool',
         'score' => 'float',
         'sources' => '\Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]',
@@ -98,7 +100,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => null,
         'last_seen' => null,
         'linkedin' => null,
+        'linkedin_known' => null,
         'position' => null,
+        'position_known' => null,
         'revealed' => null,
         'score' => null,
         'sources' => null,
@@ -125,7 +129,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => true,
         'last_seen' => false,
         'linkedin' => true,
+        'linkedin_known' => false,
         'position' => true,
+        'position_known' => false,
         'revealed' => false,
         'score' => false,
         'sources' => false,
@@ -232,7 +238,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => 'last_name',
         'last_seen' => 'last_seen',
         'linkedin' => 'linkedin',
+        'linkedin_known' => 'linkedin_known',
         'position' => 'position',
+        'position_known' => 'position_known',
         'revealed' => 'revealed',
         'score' => 'score',
         'sources' => 'sources',
@@ -259,7 +267,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => 'setLastName',
         'last_seen' => 'setLastSeen',
         'linkedin' => 'setLinkedin',
+        'linkedin_known' => 'setLinkedinKnown',
         'position' => 'setPosition',
+        'position_known' => 'setPositionKnown',
         'revealed' => 'setRevealed',
         'score' => 'setScore',
         'sources' => 'setSources',
@@ -286,7 +296,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => 'getLastName',
         'last_seen' => 'getLastSeen',
         'linkedin' => 'getLinkedin',
+        'linkedin_known' => 'getLinkedinKnown',
         'position' => 'getPosition',
+        'position_known' => 'getPositionKnown',
         'revealed' => 'getRevealed',
         'score' => 'getScore',
         'sources' => 'getSources',
@@ -364,7 +376,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('last_name', $data ?? [], null);
         $this->setIfExists('last_seen', $data ?? [], null);
         $this->setIfExists('linkedin', $data ?? [], null);
+        $this->setIfExists('linkedin_known', $data ?? [], null);
         $this->setIfExists('position', $data ?? [], null);
+        $this->setIfExists('position_known', $data ?? [], null);
         $this->setIfExists('revealed', $data ?? [], null);
         $this->setIfExists('score', $data ?? [], null);
         $this->setIfExists('sources', $data ?? [], null);
@@ -816,6 +830,33 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
+     * Gets linkedin_known
+     *
+     * @return bool|null
+     */
+    public function getLinkedinKnown()
+    {
+        return $this->container['linkedin_known'];
+    }
+
+    /**
+     * Sets linkedin_known
+     *
+     * @param bool|null $linkedin_known linkedin_known
+     *
+     * @return self
+     */
+    public function setLinkedinKnown($linkedin_known)
+    {
+        if (is_null($linkedin_known)) {
+            throw new \InvalidArgumentException('non-nullable linkedin_known cannot be null');
+        }
+        $this->container['linkedin_known'] = $linkedin_known;
+
+        return $this;
+    }
+
+    /**
      * Gets position
      *
      * @return string|null
@@ -845,6 +886,33 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['position'] = $position;
+
+        return $this;
+    }
+
+    /**
+     * Gets position_known
+     *
+     * @return bool|null
+     */
+    public function getPositionKnown()
+    {
+        return $this->container['position_known'];
+    }
+
+    /**
+     * Sets position_known
+     *
+     * @param bool|null $position_known position_known
+     *
+     * @return self
+     */
+    public function setPositionKnown($position_known)
+    {
+        if (is_null($position_known)) {
+            throw new \InvalidArgumentException('non-nullable position_known cannot be null');
+        }
+        $this->container['position_known'] = $position_known;
 
         return $this;
     }

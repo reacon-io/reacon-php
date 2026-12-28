@@ -112,7 +112,9 @@ final class RequestPolicy
     }
     public static function send(ClientInterface $client, RequestInterface $request, Configuration $config, array $options): PromiseInterface
     {
-        $seconds = self::timeout($config->getRequestTimeout());
+        // A Web insights search can take about 50 seconds; every other call keeps 30.
+        $insights = !$config->hasRequestTimeout() && preg_match('#^/v1/insights/[^/]+$#D', $request->getUri()->getPath()) === 1;
+        $seconds = $insights ? 90.0 : self::timeout($config->getRequestTimeout());
         // Complete buffering is intentional. Prevent implicit redirect/retry and
         // libcurl's automatic replay of requests on stale pooled connections.
         $options['timeout'] = max(0.001, $seconds);
