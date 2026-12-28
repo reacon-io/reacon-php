@@ -58,6 +58,7 @@ class ProductAccountInfoOutput implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $openAPITypes = [
         'credits_available' => 'int',
+        'credits_available_exact' => 'float',
         'id' => 'string',
         'name' => 'string',
         'plan' => 'string',
@@ -73,6 +74,7 @@ class ProductAccountInfoOutput implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $openAPIFormats = [
         'credits_available' => null,
+        'credits_available_exact' => null,
         'id' => 'uuid',
         'name' => null,
         'plan' => null,
@@ -86,6 +88,7 @@ class ProductAccountInfoOutput implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static array $openAPINullables = [
         'credits_available' => false,
+        'credits_available_exact' => false,
         'id' => false,
         'name' => false,
         'plan' => true,
@@ -179,6 +182,7 @@ class ProductAccountInfoOutput implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $attributeMap = [
         'credits_available' => 'creditsAvailable',
+        'credits_available_exact' => 'creditsAvailableExact',
         'id' => 'id',
         'name' => 'name',
         'plan' => 'plan',
@@ -192,6 +196,7 @@ class ProductAccountInfoOutput implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $setters = [
         'credits_available' => 'setCreditsAvailable',
+        'credits_available_exact' => 'setCreditsAvailableExact',
         'id' => 'setId',
         'name' => 'setName',
         'plan' => 'setPlan',
@@ -205,6 +210,7 @@ class ProductAccountInfoOutput implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $getters = [
         'credits_available' => 'getCreditsAvailable',
+        'credits_available_exact' => 'getCreditsAvailableExact',
         'id' => 'getId',
         'name' => 'getName',
         'plan' => 'getPlan',
@@ -269,6 +275,7 @@ class ProductAccountInfoOutput implements ModelInterface, ArrayAccess, \JsonSeri
     public function __construct(?array $data = null)
     {
         $this->setIfExists('credits_available', $data ?? [], null);
+        $this->setIfExists('credits_available_exact', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('plan', $data ?? [], null);
@@ -355,6 +362,34 @@ class ProductAccountInfoOutput implements ModelInterface, ArrayAccess, \JsonSeri
             throw new \InvalidArgumentException('non-nullable credits_available cannot be null');
         }
         $this->container['credits_available'] = $credits_available;
+
+        return $this;
+    }
+
+    /**
+     * Gets credits_available_exact
+     *
+     * @return float|null
+     */
+    public function getCreditsAvailableExact()
+    {
+        return $this->container['credits_available_exact'];
+    }
+
+    /**
+     * Sets credits_available_exact
+     *
+     * @param float|null $credits_available_exact Credits left in halves of a credit; creditsAvailable rounds it down.
+     *
+     * @return self
+     */
+    public function setCreditsAvailableExact($credits_available_exact)
+    {
+        if (is_null($credits_available_exact)) {
+            throw new \InvalidArgumentException('non-nullable credits_available_exact cannot be null');
+        }
+
+        $this->container['credits_available_exact'] = $credits_available_exact;
 
         return $this;
     }
