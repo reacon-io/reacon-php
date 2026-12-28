@@ -556,7 +556,7 @@ class EmailsApi
     /**
      * Operation listEmails
      *
-     * List and reveal emails for a domain
+     * List emails for a domain
      *
      * @param  string $domain domain (required)
      * @param  int|null $limit limit (optional)
@@ -570,7 +570,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
+     * @return \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
     public function listEmails($domain, $limit = null, $offset = null, $cursor = null, $sources_limit = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
     {
@@ -581,7 +581,7 @@ class EmailsApi
     /**
      * Operation listEmailsWithHttpInfo
      *
-     * List and reveal emails for a domain
+     * List emails for a domain
      *
      * @param  string $domain (required)
      * @param  int|null $limit (optional)
@@ -595,7 +595,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailsWithHttpInfo($domain, $limit = null, $offset = null, $cursor = null, $sources_limit = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
     {
@@ -607,7 +607,7 @@ class EmailsApi
     /**
      * Operation listEmailsAsync
      *
-     * List and reveal emails for a domain
+     * List emails for a domain
      *
      * @param  string $domain (required)
      * @param  int|null $limit (optional)
@@ -635,7 +635,7 @@ class EmailsApi
     /**
      * Operation listEmailsAsyncWithHttpInfo
      *
-     * List and reveal emails for a domain
+     * List emails for a domain
      *
      * @param  string $domain (required)
      * @param  int|null $limit (optional)
@@ -859,7 +859,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
+     * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
     public function revealEmail($email, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmail'][0])
     {
@@ -879,7 +879,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function revealEmailWithHttpInfo($email, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmail'][0])
     {
@@ -1073,7 +1073,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
+     * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
     public function revealEmailById($id, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
     {
@@ -1093,7 +1093,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function revealEmailByIdWithHttpInfo($id, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
     {
