@@ -57,6 +57,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'accounts' => '\Reacon\Sdk\Model\InsightAccounts',
         'email' => 'string',
         'mentions' => '\Reacon\Sdk\Model\InsightMention[]',
         'platforms' => 'string[]',
@@ -71,6 +72,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'accounts' => null,
         'email' => null,
         'mentions' => null,
         'platforms' => null,
@@ -83,6 +85,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'accounts' => false,
         'email' => false,
         'mentions' => false,
         'platforms' => false,
@@ -175,6 +178,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'accounts' => 'accounts',
         'email' => 'email',
         'mentions' => 'mentions',
         'platforms' => 'platforms',
@@ -187,6 +191,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'accounts' => 'setAccounts',
         'email' => 'setEmail',
         'mentions' => 'setMentions',
         'platforms' => 'setPlatforms',
@@ -199,6 +204,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'accounts' => 'getAccounts',
         'email' => 'getEmail',
         'mentions' => 'getMentions',
         'platforms' => 'getPlatforms',
@@ -262,6 +268,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('accounts', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('mentions', $data ?? [], null);
         $this->setIfExists('platforms', $data ?? [], null);
@@ -321,6 +328,33 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets accounts
+     *
+     * @return \Reacon\Sdk\Model\InsightAccounts|null
+     */
+    public function getAccounts()
+    {
+        return $this->container['accounts'];
+    }
+
+    /**
+     * Sets accounts
+     *
+     * @param \Reacon\Sdk\Model\InsightAccounts|null $accounts accounts
+     *
+     * @return self
+     */
+    public function setAccounts($accounts)
+    {
+        if (is_null($accounts)) {
+            throw new \InvalidArgumentException('non-nullable accounts cannot be null');
+        }
+        $this->container['accounts'] = $accounts;
+
+        return $this;
+    }
 
     /**
      * Gets email
