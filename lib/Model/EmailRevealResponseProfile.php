@@ -57,6 +57,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $openAPITypes = [
+        'active_sources' => 'int',
         'category' => 'string',
         'created_at' => 'string',
         'domain' => 'string',
@@ -82,6 +83,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'active_sources' => null,
         'category' => null,
         'created_at' => null,
         'domain' => null,
@@ -105,6 +107,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'active_sources' => true,
         'category' => true,
         'created_at' => false,
         'domain' => false,
@@ -208,6 +211,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $attributeMap = [
+        'active_sources' => 'active_sources',
         'category' => 'category',
         'created_at' => 'created_at',
         'domain' => 'domain',
@@ -231,6 +235,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $setters = [
+        'active_sources' => 'setActiveSources',
         'category' => 'setCategory',
         'created_at' => 'setCreatedAt',
         'domain' => 'setDomain',
@@ -254,6 +259,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $getters = [
+        'active_sources' => 'getActiveSources',
         'category' => 'getCategory',
         'created_at' => 'getCreatedAt',
         'domain' => 'getDomain',
@@ -328,6 +334,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('active_sources', $data ?? [], null);
         $this->setIfExists('category', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('domain', $data ?? [], null);
@@ -407,6 +414,40 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets active_sources
+     *
+     * @return int|null
+     */
+    public function getActiveSources()
+    {
+        return $this->container['active_sources'];
+    }
+
+    /**
+     * Sets active_sources
+     *
+     * @param int|null $active_sources active_sources
+     *
+     * @return self
+     */
+    public function setActiveSources($active_sources)
+    {
+        if (is_null($active_sources)) {
+            array_push($this->openAPINullablesSetToNull, 'active_sources');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('active_sources', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['active_sources'] = $active_sources;
+
+        return $this;
+    }
 
     /**
      * Gets category

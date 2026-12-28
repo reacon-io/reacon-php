@@ -306,6 +306,7 @@ class EmailRevealResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * Gets mentions
      *
      * @return \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]
+     * @deprecated
      */
     public function getMentions()
     {
@@ -315,9 +316,10 @@ class EmailRevealResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets mentions
      *
-     * @param \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[] $mentions mentions
+     * @param \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[] $mentions Always an empty list. Use listEmailMentions for the sources.
      *
      * @return self
+     * @deprecated
      */
     public function setMentions($mentions)
     {

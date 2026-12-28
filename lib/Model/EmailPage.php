@@ -57,8 +57,10 @@ class EmailPage implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'limited_by_plan' => 'bool',
         'next_cursor' => 'string',
-        'results' => '\Reacon\Sdk\Model\EmailPageResultsInner[]'
+        'results' => '\Reacon\Sdk\Model\EmailPageResultsInner[]',
+        'total' => 'int'
     ];
 
     /**
@@ -69,8 +71,10 @@ class EmailPage implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'limited_by_plan' => null,
         'next_cursor' => null,
-        'results' => null
+        'results' => null,
+        'total' => null
     ];
 
     /**
@@ -79,8 +83,10 @@ class EmailPage implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'limited_by_plan' => false,
         'next_cursor' => true,
-        'results' => false
+        'results' => false,
+        'total' => false
     ];
 
     /**
@@ -169,8 +175,10 @@ class EmailPage implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'limited_by_plan' => 'limitedByPlan',
         'next_cursor' => 'nextCursor',
-        'results' => 'results'
+        'results' => 'results',
+        'total' => 'total'
     ];
 
     /**
@@ -179,8 +187,10 @@ class EmailPage implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'limited_by_plan' => 'setLimitedByPlan',
         'next_cursor' => 'setNextCursor',
-        'results' => 'setResults'
+        'results' => 'setResults',
+        'total' => 'setTotal'
     ];
 
     /**
@@ -189,8 +199,10 @@ class EmailPage implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'limited_by_plan' => 'getLimitedByPlan',
         'next_cursor' => 'getNextCursor',
-        'results' => 'getResults'
+        'results' => 'getResults',
+        'total' => 'getTotal'
     ];
 
     /**
@@ -250,8 +262,10 @@ class EmailPage implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('limited_by_plan', $data ?? [], null);
         $this->setIfExists('next_cursor', $data ?? [], null);
         $this->setIfExists('results', $data ?? [], null);
+        $this->setIfExists('total', $data ?? [], null);
     }
 
     /**
@@ -301,6 +315,33 @@ class EmailPage implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets limited_by_plan
+     *
+     * @return bool|null
+     */
+    public function getLimitedByPlan()
+    {
+        return $this->container['limited_by_plan'];
+    }
+
+    /**
+     * Sets limited_by_plan
+     *
+     * @param bool|null $limited_by_plan True when the page ends where the free plan does and there are more emails.
+     *
+     * @return self
+     */
+    public function setLimitedByPlan($limited_by_plan)
+    {
+        if (is_null($limited_by_plan)) {
+            throw new \InvalidArgumentException('non-nullable limited_by_plan cannot be null');
+        }
+        $this->container['limited_by_plan'] = $limited_by_plan;
+
+        return $this;
+    }
 
     /**
      * Gets next_cursor
@@ -359,6 +400,33 @@ class EmailPage implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable results cannot be null');
         }
         $this->container['results'] = $results;
+
+        return $this;
+    }
+
+    /**
+     * Gets total
+     *
+     * @return int|null
+     */
+    public function getTotal()
+    {
+        return $this->container['total'];
+    }
+
+    /**
+     * Sets total
+     *
+     * @param int|null $total Every email known at the domain, whatever this page shows.
+     *
+     * @return self
+     */
+    public function setTotal($total)
+    {
+        if (is_null($total)) {
+            throw new \InvalidArgumentException('non-nullable total cannot be null');
+        }
+        $this->container['total'] = $total;
 
         return $this;
     }

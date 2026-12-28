@@ -556,13 +556,13 @@ class EmailsApi
     /**
      * Operation listEmails
      *
-     * List and reveal emails for a domain
+     * List emails for a domain
      *
      * @param  string $domain domain (required)
      * @param  int|null $limit limit (optional)
      * @param  int|null $offset offset (optional)
      * @param  string|null $cursor cursor (optional)
-     * @param  int|null $sources_limit sources_limit (optional)
+     * @param  int|null $sources_limit Accepted and ignored: this list no longer carries sources. (optional)
      * @param  string|null $only_if_free only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -570,7 +570,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
+     * @return \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
     public function listEmails($domain, $limit = null, $offset = null, $cursor = null, $sources_limit = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
     {
@@ -581,13 +581,13 @@ class EmailsApi
     /**
      * Operation listEmailsWithHttpInfo
      *
-     * List and reveal emails for a domain
+     * List emails for a domain
      *
      * @param  string $domain (required)
      * @param  int|null $limit (optional)
      * @param  int|null $offset (optional)
      * @param  string|null $cursor (optional)
-     * @param  int|null $sources_limit (optional)
+     * @param  int|null $sources_limit Accepted and ignored: this list no longer carries sources. (optional)
      * @param  string|null $only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -595,7 +595,7 @@ class EmailsApi
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Reacon\Sdk\Model\EmailPage|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function listEmailsWithHttpInfo($domain, $limit = null, $offset = null, $cursor = null, $sources_limit = null, $only_if_free = null, $x_reacon_cursor = null, $x_reacon_limit = null, string $contentType = self::contentTypes['listEmails'][0])
     {
@@ -607,13 +607,13 @@ class EmailsApi
     /**
      * Operation listEmailsAsync
      *
-     * List and reveal emails for a domain
+     * List emails for a domain
      *
      * @param  string $domain (required)
      * @param  int|null $limit (optional)
      * @param  int|null $offset (optional)
      * @param  string|null $cursor (optional)
-     * @param  int|null $sources_limit (optional)
+     * @param  int|null $sources_limit Accepted and ignored: this list no longer carries sources. (optional)
      * @param  string|null $only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -635,13 +635,13 @@ class EmailsApi
     /**
      * Operation listEmailsAsyncWithHttpInfo
      *
-     * List and reveal emails for a domain
+     * List emails for a domain
      *
      * @param  string $domain (required)
      * @param  int|null $limit (optional)
      * @param  int|null $offset (optional)
      * @param  string|null $cursor (optional)
-     * @param  int|null $sources_limit (optional)
+     * @param  int|null $sources_limit Accepted and ignored: this list no longer carries sources. (optional)
      * @param  string|null $only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -664,7 +664,7 @@ class EmailsApi
      * @param  int|null $limit (optional)
      * @param  int|null $offset (optional)
      * @param  string|null $cursor (optional)
-     * @param  int|null $sources_limit (optional)
+     * @param  int|null $sources_limit Accepted and ignored: this list no longer carries sources. (optional)
      * @param  string|null $only_if_free (optional)
      * @param  string|null $x_reacon_cursor Overrides the query cursor. (optional)
      * @param  int|null $x_reacon_limit Page size; capped by the query limit when both are provided. (optional)
@@ -853,13 +853,13 @@ class EmailsApi
      * Reveal an email profile
      *
      * @param  string $email email (required)
-     * @param  int|null $limit limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
+     * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
     public function revealEmail($email, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmail'][0])
     {
@@ -873,13 +873,13 @@ class EmailsApi
      * Reveal an email profile
      *
      * @param  string $email (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function revealEmailWithHttpInfo($email, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmail'][0])
     {
@@ -894,8 +894,8 @@ class EmailsApi
      * Reveal an email profile
      *
      * @param  string $email (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -917,8 +917,8 @@ class EmailsApi
      * Reveal an email profile
      *
      * @param  string $email (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -935,8 +935,8 @@ class EmailsApi
      * Create request for operation 'revealEmail'
      *
      * @param  string $email (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmail'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1067,13 +1067,13 @@ class EmailsApi
      * Reveal an email profile by ID
      *
      * @param  string $id id (required)
-     * @param  int|null $limit limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
+     * @return \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
     public function revealEmailById($id, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
     {
@@ -1087,13 +1087,13 @@ class EmailsApi
      * Reveal an email profile by ID
      *
      * @param  string $id (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Reacon\Sdk\Model\EmailRevealResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\EmailNotFoundError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function revealEmailByIdWithHttpInfo($id, $limit = null, $x_reacon_limit = null, string $contentType = self::contentTypes['revealEmailById'][0])
     {
@@ -1108,8 +1108,8 @@ class EmailsApi
      * Reveal an email profile by ID
      *
      * @param  string $id (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1131,8 +1131,8 @@ class EmailsApi
      * Reveal an email profile by ID
      *
      * @param  string $id (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1149,8 +1149,8 @@ class EmailsApi
      * Create request for operation 'revealEmailById'
      *
      * @param  string $id (required)
-     * @param  int|null $limit (optional)
-     * @param  int|null $x_reacon_limit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param  int|null $limit Accepted and ignored: a reveal no longer carries sources. (optional)
+     * @param  int|null $x_reacon_limit Accepted and ignored: a reveal no longer carries sources. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revealEmailById'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

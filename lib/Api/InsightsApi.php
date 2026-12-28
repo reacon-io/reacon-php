@@ -128,14 +128,14 @@ class InsightsApi
     /**
      * Operation getEmailInsights
      *
-     * Extract insights associated with an email
+     * Find the pages and platforms that show an email
      *
      * @param  string $email email (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getEmailInsights'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
+     * @return \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
     public function getEmailInsights($email, string $contentType = self::contentTypes['getEmailInsights'][0])
     {
@@ -146,14 +146,14 @@ class InsightsApi
     /**
      * Operation getEmailInsightsWithHttpInfo
      *
-     * Extract insights associated with an email
+     * Find the pages and platforms that show an email
      *
      * @param  string $email (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getEmailInsights'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getEmailInsightsWithHttpInfo($email, string $contentType = self::contentTypes['getEmailInsights'][0])
     {
@@ -165,7 +165,7 @@ class InsightsApi
     /**
      * Operation getEmailInsightsAsync
      *
-     * Extract insights associated with an email
+     * Find the pages and platforms that show an email
      *
      * @param  string $email (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getEmailInsights'] to see the possible values for this operation
@@ -186,7 +186,7 @@ class InsightsApi
     /**
      * Operation getEmailInsightsAsyncWithHttpInfo
      *
-     * Extract insights associated with an email
+     * Find the pages and platforms that show an email
      *
      * @param  string $email (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getEmailInsights'] to see the possible values for this operation

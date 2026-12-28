@@ -57,6 +57,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $openAPITypes = [
+        'active_sources' => 'int',
         'category' => 'string',
         'created_at' => 'string',
         'domain' => 'string',
@@ -68,7 +69,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => 'string',
         'last_seen' => 'string',
         'linkedin' => 'string',
+        'linkedin_known' => 'bool',
         'position' => 'string',
+        'position_known' => 'bool',
         'revealed' => 'bool',
         'score' => 'float',
         'sources' => '\Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]',
@@ -85,6 +88,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'active_sources' => null,
         'category' => null,
         'created_at' => null,
         'domain' => null,
@@ -96,7 +100,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => null,
         'last_seen' => null,
         'linkedin' => null,
+        'linkedin_known' => null,
         'position' => null,
+        'position_known' => null,
         'revealed' => null,
         'score' => null,
         'sources' => null,
@@ -111,6 +117,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'active_sources' => true,
         'category' => true,
         'created_at' => false,
         'domain' => false,
@@ -122,7 +129,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => true,
         'last_seen' => false,
         'linkedin' => true,
+        'linkedin_known' => false,
         'position' => true,
+        'position_known' => false,
         'revealed' => false,
         'score' => false,
         'sources' => false,
@@ -217,6 +226,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $attributeMap = [
+        'active_sources' => 'active_sources',
         'category' => 'category',
         'created_at' => 'created_at',
         'domain' => 'domain',
@@ -228,7 +238,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => 'last_name',
         'last_seen' => 'last_seen',
         'linkedin' => 'linkedin',
+        'linkedin_known' => 'linkedin_known',
         'position' => 'position',
+        'position_known' => 'position_known',
         'revealed' => 'revealed',
         'score' => 'score',
         'sources' => 'sources',
@@ -243,6 +255,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $setters = [
+        'active_sources' => 'setActiveSources',
         'category' => 'setCategory',
         'created_at' => 'setCreatedAt',
         'domain' => 'setDomain',
@@ -254,7 +267,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => 'setLastName',
         'last_seen' => 'setLastSeen',
         'linkedin' => 'setLinkedin',
+        'linkedin_known' => 'setLinkedinKnown',
         'position' => 'setPosition',
+        'position_known' => 'setPositionKnown',
         'revealed' => 'setRevealed',
         'score' => 'setScore',
         'sources' => 'setSources',
@@ -269,6 +284,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $getters = [
+        'active_sources' => 'getActiveSources',
         'category' => 'getCategory',
         'created_at' => 'getCreatedAt',
         'domain' => 'getDomain',
@@ -280,7 +296,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'last_name' => 'getLastName',
         'last_seen' => 'getLastSeen',
         'linkedin' => 'getLinkedin',
+        'linkedin_known' => 'getLinkedinKnown',
         'position' => 'getPosition',
+        'position_known' => 'getPositionKnown',
         'revealed' => 'getRevealed',
         'score' => 'getScore',
         'sources' => 'getSources',
@@ -346,6 +364,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('active_sources', $data ?? [], null);
         $this->setIfExists('category', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('domain', $data ?? [], null);
@@ -357,7 +376,9 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('last_name', $data ?? [], null);
         $this->setIfExists('last_seen', $data ?? [], null);
         $this->setIfExists('linkedin', $data ?? [], null);
+        $this->setIfExists('linkedin_known', $data ?? [], null);
         $this->setIfExists('position', $data ?? [], null);
+        $this->setIfExists('position_known', $data ?? [], null);
         $this->setIfExists('revealed', $data ?? [], null);
         $this->setIfExists('score', $data ?? [], null);
         $this->setIfExists('sources', $data ?? [], null);
@@ -434,6 +455,40 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets active_sources
+     *
+     * @return int|null
+     */
+    public function getActiveSources()
+    {
+        return $this->container['active_sources'];
+    }
+
+    /**
+     * Sets active_sources
+     *
+     * @param int|null $active_sources active_sources
+     *
+     * @return self
+     */
+    public function setActiveSources($active_sources)
+    {
+        if (is_null($active_sources)) {
+            array_push($this->openAPINullablesSetToNull, 'active_sources');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('active_sources', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['active_sources'] = $active_sources;
+
+        return $this;
+    }
 
     /**
      * Gets category
@@ -775,6 +830,33 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
+     * Gets linkedin_known
+     *
+     * @return bool|null
+     */
+    public function getLinkedinKnown()
+    {
+        return $this->container['linkedin_known'];
+    }
+
+    /**
+     * Sets linkedin_known
+     *
+     * @param bool|null $linkedin_known linkedin_known
+     *
+     * @return self
+     */
+    public function setLinkedinKnown($linkedin_known)
+    {
+        if (is_null($linkedin_known)) {
+            throw new \InvalidArgumentException('non-nullable linkedin_known cannot be null');
+        }
+        $this->container['linkedin_known'] = $linkedin_known;
+
+        return $this;
+    }
+
+    /**
      * Gets position
      *
      * @return string|null
@@ -804,6 +886,33 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['position'] = $position;
+
+        return $this;
+    }
+
+    /**
+     * Gets position_known
+     *
+     * @return bool|null
+     */
+    public function getPositionKnown()
+    {
+        return $this->container['position_known'];
+    }
+
+    /**
+     * Sets position_known
+     *
+     * @param bool|null $position_known position_known
+     *
+     * @return self
+     */
+    public function setPositionKnown($position_known)
+    {
+        if (is_null($position_known)) {
+            throw new \InvalidArgumentException('non-nullable position_known cannot be null');
+        }
+        $this->container['position_known'] = $position_known;
 
         return $this;
     }
@@ -866,6 +975,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      * Gets sources
      *
      * @return \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]|null
+     * @deprecated
      */
     public function getSources()
     {
@@ -875,9 +985,10 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets sources
      *
-     * @param \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]|null $sources sources
+     * @param \Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]|null $sources Always an empty list. Use listEmailMentions for the sources.
      *
      * @return self
+     * @deprecated
      */
     public function setSources($sources)
     {
@@ -893,6 +1004,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      * Gets sources_next_cursor
      *
      * @return string|null
+     * @deprecated
      */
     public function getSourcesNextCursor()
     {
@@ -902,9 +1014,10 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets sources_next_cursor
      *
-     * @param string|null $sources_next_cursor sources_next_cursor
+     * @param string|null $sources_next_cursor Always null.
      *
      * @return self
+     * @deprecated
      */
     public function setSourcesNextCursor($sources_next_cursor)
     {
