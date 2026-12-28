@@ -58,6 +58,7 @@ class ProductUsageTransaction implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $openAPITypes = [
         'amount' => 'int',
+        'amount_exact' => 'float',
         'description' => 'string',
         'id' => 'string',
         'occurred_at' => '\DateTime',
@@ -73,6 +74,7 @@ class ProductUsageTransaction implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $openAPIFormats = [
         'amount' => null,
+        'amount_exact' => null,
         'description' => null,
         'id' => 'uuid',
         'occurred_at' => 'date-time',
@@ -86,6 +88,7 @@ class ProductUsageTransaction implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static array $openAPINullables = [
         'amount' => false,
+        'amount_exact' => false,
         'description' => true,
         'id' => false,
         'occurred_at' => false,
@@ -179,6 +182,7 @@ class ProductUsageTransaction implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $attributeMap = [
         'amount' => 'amount',
+        'amount_exact' => 'amountExact',
         'description' => 'description',
         'id' => 'id',
         'occurred_at' => 'occurredAt',
@@ -192,6 +196,7 @@ class ProductUsageTransaction implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $setters = [
         'amount' => 'setAmount',
+        'amount_exact' => 'setAmountExact',
         'description' => 'setDescription',
         'id' => 'setId',
         'occurred_at' => 'setOccurredAt',
@@ -205,6 +210,7 @@ class ProductUsageTransaction implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $getters = [
         'amount' => 'getAmount',
+        'amount_exact' => 'getAmountExact',
         'description' => 'getDescription',
         'id' => 'getId',
         'occurred_at' => 'getOccurredAt',
@@ -269,6 +275,7 @@ class ProductUsageTransaction implements ModelInterface, ArrayAccess, \JsonSeria
     public function __construct(?array $data = null)
     {
         $this->setIfExists('amount', $data ?? [], null);
+        $this->setIfExists('amount_exact', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('occurred_at', $data ?? [], null);
@@ -355,6 +362,34 @@ class ProductUsageTransaction implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable amount cannot be null');
         }
         $this->container['amount'] = $amount;
+
+        return $this;
+    }
+
+    /**
+     * Gets amount_exact
+     *
+     * @return float|null
+     */
+    public function getAmountExact()
+    {
+        return $this->container['amount_exact'];
+    }
+
+    /**
+     * Sets amount_exact
+     *
+     * @param float|null $amount_exact The amount in halves of a credit; amount rounds it away from zero.
+     *
+     * @return self
+     */
+    public function setAmountExact($amount_exact)
+    {
+        if (is_null($amount_exact)) {
+            throw new \InvalidArgumentException('non-nullable amount_exact cannot be null');
+        }
+
+        $this->container['amount_exact'] = $amount_exact;
 
         return $this;
     }

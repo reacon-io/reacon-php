@@ -58,7 +58,9 @@ class ProductUsageOutput implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $openAPITypes = [
         'credits_available' => 'int',
+        'credits_available_exact' => 'float',
         'credits_used' => 'int',
+        'credits_used_exact' => 'float',
         'next_expiration' => '\DateTime',
         'requests' => 'int'
     ];
@@ -72,7 +74,9 @@ class ProductUsageOutput implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $openAPIFormats = [
         'credits_available' => null,
+        'credits_available_exact' => null,
         'credits_used' => null,
+        'credits_used_exact' => null,
         'next_expiration' => 'date-time',
         'requests' => null
     ];
@@ -84,7 +88,9 @@ class ProductUsageOutput implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static array $openAPINullables = [
         'credits_available' => false,
+        'credits_available_exact' => false,
         'credits_used' => false,
+        'credits_used_exact' => false,
         'next_expiration' => true,
         'requests' => false
     ];
@@ -176,7 +182,9 @@ class ProductUsageOutput implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $attributeMap = [
         'credits_available' => 'creditsAvailable',
+        'credits_available_exact' => 'creditsAvailableExact',
         'credits_used' => 'creditsUsed',
+        'credits_used_exact' => 'creditsUsedExact',
         'next_expiration' => 'nextExpiration',
         'requests' => 'requests'
     ];
@@ -188,7 +196,9 @@ class ProductUsageOutput implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $setters = [
         'credits_available' => 'setCreditsAvailable',
+        'credits_available_exact' => 'setCreditsAvailableExact',
         'credits_used' => 'setCreditsUsed',
+        'credits_used_exact' => 'setCreditsUsedExact',
         'next_expiration' => 'setNextExpiration',
         'requests' => 'setRequests'
     ];
@@ -200,7 +210,9 @@ class ProductUsageOutput implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $getters = [
         'credits_available' => 'getCreditsAvailable',
+        'credits_available_exact' => 'getCreditsAvailableExact',
         'credits_used' => 'getCreditsUsed',
+        'credits_used_exact' => 'getCreditsUsedExact',
         'next_expiration' => 'getNextExpiration',
         'requests' => 'getRequests'
     ];
@@ -263,7 +275,9 @@ class ProductUsageOutput implements ModelInterface, ArrayAccess, \JsonSerializab
     public function __construct(?array $data = null)
     {
         $this->setIfExists('credits_available', $data ?? [], null);
+        $this->setIfExists('credits_available_exact', $data ?? [], null);
         $this->setIfExists('credits_used', $data ?? [], null);
+        $this->setIfExists('credits_used_exact', $data ?? [], null);
         $this->setIfExists('next_expiration', $data ?? [], null);
         $this->setIfExists('requests', $data ?? [], null);
     }
@@ -350,6 +364,34 @@ class ProductUsageOutput implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets credits_available_exact
+     *
+     * @return float|null
+     */
+    public function getCreditsAvailableExact()
+    {
+        return $this->container['credits_available_exact'];
+    }
+
+    /**
+     * Sets credits_available_exact
+     *
+     * @param float|null $credits_available_exact Credits left in halves of a credit; creditsAvailable rounds it down.
+     *
+     * @return self
+     */
+    public function setCreditsAvailableExact($credits_available_exact)
+    {
+        if (is_null($credits_available_exact)) {
+            throw new \InvalidArgumentException('non-nullable credits_available_exact cannot be null');
+        }
+
+        $this->container['credits_available_exact'] = $credits_available_exact;
+
+        return $this;
+    }
+
+    /**
      * Gets credits_used
      *
      * @return int
@@ -372,6 +414,34 @@ class ProductUsageOutput implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable credits_used cannot be null');
         }
         $this->container['credits_used'] = $credits_used;
+
+        return $this;
+    }
+
+    /**
+     * Gets credits_used_exact
+     *
+     * @return float|null
+     */
+    public function getCreditsUsedExact()
+    {
+        return $this->container['credits_used_exact'];
+    }
+
+    /**
+     * Sets credits_used_exact
+     *
+     * @param float|null $credits_used_exact Credits used in halves of a credit; creditsUsed rounds it up.
+     *
+     * @return self
+     */
+    public function setCreditsUsedExact($credits_used_exact)
+    {
+        if (is_null($credits_used_exact)) {
+            throw new \InvalidArgumentException('non-nullable credits_used_exact cannot be null');
+        }
+
+        $this->container['credits_used_exact'] = $credits_used_exact;
 
         return $this;
     }
