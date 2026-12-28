@@ -115,6 +115,7 @@ lib/Model/HubSpotConfigurationOptionsResponseOptions.php
 lib/Model/HubSpotConfigurationOptionsResponseOptionsOwnersInner.php
 lib/Model/HubSpotConfigurationOptionsResponseOptionsPipelinesInner.php
 lib/Model/HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInner.php
+lib/Model/InsightAccounts.php
 lib/Model/InsightAddress.php
 lib/Model/InsightAddressEntry.php
 lib/Model/InsightAttribute.php
@@ -122,6 +123,7 @@ lib/Model/InsightErrorEvent.php
 lib/Model/InsightEvidence.php
 lib/Model/InsightFinalEvent.php
 lib/Model/InsightGeo.php
+lib/Model/InsightIconCrop.php
 lib/Model/InsightIdentifier.php
 lib/Model/InsightJurisdiction.php
 lib/Model/InsightMention.php
@@ -131,7 +133,9 @@ lib/Model/InsightMentionInsightEvent.php
 lib/Model/InsightOffice.php
 lib/Model/InsightOrganization.php
 lib/Model/InsightPhone.php
+lib/Model/InsightPlatformAccount.php
 lib/Model/InsightPlatformDetectedEvent.php
+lib/Model/InsightPlatformGroup.php
 lib/Model/InsightPlatformProgressEvent.php
 lib/Model/InsightPlatformScan.php
 lib/Model/InsightPlatformScanEvent.php
