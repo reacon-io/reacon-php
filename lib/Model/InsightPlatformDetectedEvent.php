@@ -57,7 +57,9 @@ class InsightPlatformDetectedEvent implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $openAPITypes = [
+        'account' => '\Reacon\Sdk\Model\InsightPlatformAccount',
         'email' => 'string',
+        'group' => '\Reacon\Sdk\Model\InsightPlatformGroup',
         'kind' => 'string',
         'platform' => 'string'
     ];
@@ -70,7 +72,9 @@ class InsightPlatformDetectedEvent implements ModelInterface, ArrayAccess, \Json
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'account' => null,
         'email' => null,
+        'group' => null,
         'kind' => null,
         'platform' => null
     ];
@@ -81,7 +85,9 @@ class InsightPlatformDetectedEvent implements ModelInterface, ArrayAccess, \Json
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'account' => false,
         'email' => false,
+        'group' => false,
         'kind' => false,
         'platform' => false
     ];
@@ -172,7 +178,9 @@ class InsightPlatformDetectedEvent implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $attributeMap = [
+        'account' => 'account',
         'email' => 'email',
+        'group' => 'group',
         'kind' => 'kind',
         'platform' => 'platform'
     ];
@@ -183,7 +191,9 @@ class InsightPlatformDetectedEvent implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $setters = [
+        'account' => 'setAccount',
         'email' => 'setEmail',
+        'group' => 'setGroup',
         'kind' => 'setKind',
         'platform' => 'setPlatform'
     ];
@@ -194,7 +204,9 @@ class InsightPlatformDetectedEvent implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $getters = [
+        'account' => 'getAccount',
         'email' => 'getEmail',
+        'group' => 'getGroup',
         'kind' => 'getKind',
         'platform' => 'getPlatform'
     ];
@@ -256,7 +268,9 @@ class InsightPlatformDetectedEvent implements ModelInterface, ArrayAccess, \Json
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('account', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
+        $this->setIfExists('group', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('platform', $data ?? [], null);
     }
@@ -313,6 +327,33 @@ class InsightPlatformDetectedEvent implements ModelInterface, ArrayAccess, \Json
 
 
     /**
+     * Gets account
+     *
+     * @return \Reacon\Sdk\Model\InsightPlatformAccount|null
+     */
+    public function getAccount()
+    {
+        return $this->container['account'];
+    }
+
+    /**
+     * Sets account
+     *
+     * @param \Reacon\Sdk\Model\InsightPlatformAccount|null $account account
+     *
+     * @return self
+     */
+    public function setAccount($account)
+    {
+        if (is_null($account)) {
+            throw new \InvalidArgumentException('non-nullable account cannot be null');
+        }
+        $this->container['account'] = $account;
+
+        return $this;
+    }
+
+    /**
      * Gets email
      *
      * @return string
@@ -335,6 +376,33 @@ class InsightPlatformDetectedEvent implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable email cannot be null');
         }
         $this->container['email'] = $email;
+
+        return $this;
+    }
+
+    /**
+     * Gets group
+     *
+     * @return \Reacon\Sdk\Model\InsightPlatformGroup|null
+     */
+    public function getGroup()
+    {
+        return $this->container['group'];
+    }
+
+    /**
+     * Sets group
+     *
+     * @param \Reacon\Sdk\Model\InsightPlatformGroup|null $group group
+     *
+     * @return self
+     */
+    public function setGroup($group)
+    {
+        if (is_null($group)) {
+            throw new \InvalidArgumentException('non-nullable group cannot be null');
+        }
+        $this->container['group'] = $group;
 
         return $this;
     }
