@@ -58,6 +58,7 @@ class CreateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPITypes = [
         'company' => '\Reacon\Sdk\Model\CreateLeadRequestCompany',
+        'company_id' => 'string',
         'email' => 'string',
         'person' => '\Reacon\Sdk\Model\CreateLeadRequestPerson',
         'tags' => 'string[]'
@@ -72,6 +73,7 @@ class CreateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPIFormats = [
         'company' => null,
+        'company_id' => 'uuid',
         'email' => null,
         'person' => null,
         'tags' => null
@@ -84,6 +86,7 @@ class CreateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static array $openAPINullables = [
         'company' => false,
+        'company_id' => true,
         'email' => false,
         'person' => false,
         'tags' => false
@@ -176,6 +179,7 @@ class CreateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'company' => 'company',
+        'company_id' => 'company_id',
         'email' => 'email',
         'person' => 'person',
         'tags' => 'tags'
@@ -188,6 +192,7 @@ class CreateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'company' => 'setCompany',
+        'company_id' => 'setCompanyId',
         'email' => 'setEmail',
         'person' => 'setPerson',
         'tags' => 'setTags'
@@ -200,6 +205,7 @@ class CreateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'company' => 'getCompany',
+        'company_id' => 'getCompanyId',
         'email' => 'getEmail',
         'person' => 'getPerson',
         'tags' => 'getTags'
@@ -263,6 +269,7 @@ class CreateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function __construct(?array $data = null)
     {
         $this->setIfExists('company', $data ?? [], null);
+        $this->setIfExists('company_id', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('person', $data ?? [], null);
         $this->setIfExists('tags', $data ?? [], null);
@@ -336,6 +343,40 @@ class CreateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable company cannot be null');
         }
         $this->container['company'] = $company;
+
+        return $this;
+    }
+
+    /**
+     * Gets company_id
+     *
+     * @return string|null
+     */
+    public function getCompanyId()
+    {
+        return $this->container['company_id'];
+    }
+
+    /**
+     * Sets company_id
+     *
+     * @param string|null $company_id A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.
+     *
+     * @return self
+     */
+    public function setCompanyId($company_id)
+    {
+        if (is_null($company_id)) {
+            array_push($this->openAPINullablesSetToNull, 'company_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('company_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['company_id'] = $company_id;
 
         return $this;
     }

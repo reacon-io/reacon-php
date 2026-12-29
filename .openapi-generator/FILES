@@ -517,6 +517,7 @@ lib/Model/ProductConnectedAppPushInput.php
 lib/Model/ProductConnectedAppPushOutput.php
 lib/Model/ProductConnectedAppsExecution.php
 lib/Model/ProductConnectedAppsOutput.php
+lib/Model/ProductCreatedLead.php
 lib/Model/ProductCustomAttribute.php
 lib/Model/ProductCustomAttributeCreateExecution.php
 lib/Model/ProductCustomAttributeCreateInput.php

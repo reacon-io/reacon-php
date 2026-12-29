@@ -137,7 +137,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'sources' => false,
         'sources_next_cursor' => true,
         'status' => false,
-        'updated_at' => false
+        'updated_at' => true
     ];
 
     /**
@@ -438,8 +438,8 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
-        if ($this->container['updated_at'] === null) {
-            $invalidProperties[] = "'updated_at' can't be null";
+        if ($this->container['updated_at'] === null && !$this->isNullableSetToNull('updated_at')) {
+            $invalidProperties[] = "'updated_at' is required";
         }
         return $invalidProperties;
     }
@@ -1066,7 +1066,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets updated_at
      *
-     * @return string
+     * @return string|null
      */
     public function getUpdatedAt()
     {
@@ -1076,14 +1076,21 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets updated_at
      *
-     * @param string $updated_at updated_at
+     * @param string|null $updated_at updated_at
      *
      * @return self
      */
     public function setUpdatedAt($updated_at)
     {
         if (is_null($updated_at)) {
-            throw new \InvalidArgumentException('non-nullable updated_at cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'updated_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('updated_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['updated_at'] = $updated_at;
 
