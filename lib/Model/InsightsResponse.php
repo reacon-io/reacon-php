@@ -59,6 +59,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'accounts' => '\Reacon\Sdk\Model\InsightAccounts',
         'email' => 'string',
+        'fetched_at' => '\DateTime',
         'mentions' => '\Reacon\Sdk\Model\InsightMention[]',
         'platforms' => 'string[]',
         'platform_scan' => '\Reacon\Sdk\Model\InsightPlatformScan'
@@ -74,6 +75,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'accounts' => null,
         'email' => null,
+        'fetched_at' => 'date-time',
         'mentions' => null,
         'platforms' => null,
         'platform_scan' => null
@@ -87,6 +89,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'accounts' => false,
         'email' => false,
+        'fetched_at' => false,
         'mentions' => false,
         'platforms' => false,
         'platform_scan' => false
@@ -180,6 +183,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'accounts' => 'accounts',
         'email' => 'email',
+        'fetched_at' => 'fetchedAt',
         'mentions' => 'mentions',
         'platforms' => 'platforms',
         'platform_scan' => 'platformScan'
@@ -193,6 +197,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'accounts' => 'setAccounts',
         'email' => 'setEmail',
+        'fetched_at' => 'setFetchedAt',
         'mentions' => 'setMentions',
         'platforms' => 'setPlatforms',
         'platform_scan' => 'setPlatformScan'
@@ -206,6 +211,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'accounts' => 'getAccounts',
         'email' => 'getEmail',
+        'fetched_at' => 'getFetchedAt',
         'mentions' => 'getMentions',
         'platforms' => 'getPlatforms',
         'platform_scan' => 'getPlatformScan'
@@ -270,6 +276,7 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('accounts', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
+        $this->setIfExists('fetched_at', $data ?? [], null);
         $this->setIfExists('mentions', $data ?? [], null);
         $this->setIfExists('platforms', $data ?? [], null);
         $this->setIfExists('platform_scan', $data ?? [], null);
@@ -379,6 +386,33 @@ class InsightsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable email cannot be null');
         }
         $this->container['email'] = $email;
+
+        return $this;
+    }
+
+    /**
+     * Gets fetched_at
+     *
+     * @return \DateTime|null
+     */
+    public function getFetchedAt()
+    {
+        return $this->container['fetched_at'];
+    }
+
+    /**
+     * Sets fetched_at
+     *
+     * @param \DateTime|null $fetched_at Since when your team has this result (UTC). Present only when you ask again for an email your team already has.
+     *
+     * @return self
+     */
+    public function setFetchedAt($fetched_at)
+    {
+        if (is_null($fetched_at)) {
+            throw new \InvalidArgumentException('non-nullable fetched_at cannot be null');
+        }
+        $this->container['fetched_at'] = $fetched_at;
 
         return $this;
     }

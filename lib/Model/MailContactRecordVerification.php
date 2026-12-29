@@ -35,6 +35,7 @@ use \Reacon\Sdk\ObjectSerializer;
  * MailContactRecordVerification Class Doc Comment
  *
  * @category Class
+ * @description Our newest check result, if the team paid for one of this address in any month; otherwise only the status the team brought itself.
  * @package  Reacon\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

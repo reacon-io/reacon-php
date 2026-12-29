@@ -131,15 +131,16 @@ class InsightsApi
      * Find the pages and platforms that show an email
      *
      * @param  string $email email (required)
+     * @param  bool|null $refresh true asks the platforms again instead of giving the result your team already has. It always costs 10 credits. Default: false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getEmailInsights'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError
      */
-    public function getEmailInsights($email, string $contentType = self::contentTypes['getEmailInsights'][0])
+    public function getEmailInsights($email, $refresh = null, string $contentType = self::contentTypes['getEmailInsights'][0])
     {
-        list($response) = $this->getEmailInsightsWithHttpInfo($email, $contentType);
+        list($response) = $this->getEmailInsightsWithHttpInfo($email, $refresh, $contentType);
         return $response;
     }
 
@@ -149,15 +150,16 @@ class InsightsApi
      * Find the pages and platforms that show an email
      *
      * @param  string $email (required)
+     * @param  bool|null $refresh true asks the platforms again instead of giving the result your team already has. It always costs 10 credits. Default: false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getEmailInsights'] to see the possible values for this operation
      *
      * @throws \Reacon\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Reacon\Sdk\Model\InsightsResponse|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError|\Reacon\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getEmailInsightsWithHttpInfo($email, string $contentType = self::contentTypes['getEmailInsights'][0])
+    public function getEmailInsightsWithHttpInfo($email, $refresh = null, string $contentType = self::contentTypes['getEmailInsights'][0])
     {
-        $request = $this->getEmailInsightsRequest($email, $contentType);
+        $request = $this->getEmailInsightsRequest($email, $refresh, $contentType);
         $response = \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())->wait();
         return \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\InsightsResponse');
     }
@@ -168,14 +170,15 @@ class InsightsApi
      * Find the pages and platforms that show an email
      *
      * @param  string $email (required)
+     * @param  bool|null $refresh true asks the platforms again instead of giving the result your team already has. It always costs 10 credits. Default: false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getEmailInsights'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getEmailInsightsAsync($email, string $contentType = self::contentTypes['getEmailInsights'][0])
+    public function getEmailInsightsAsync($email, $refresh = null, string $contentType = self::contentTypes['getEmailInsights'][0])
     {
-        return $this->getEmailInsightsAsyncWithHttpInfo($email, $contentType)
+        return $this->getEmailInsightsAsyncWithHttpInfo($email, $refresh, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -189,14 +192,15 @@ class InsightsApi
      * Find the pages and platforms that show an email
      *
      * @param  string $email (required)
+     * @param  bool|null $refresh true asks the platforms again instead of giving the result your team already has. It always costs 10 credits. Default: false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getEmailInsights'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getEmailInsightsAsyncWithHttpInfo($email, string $contentType = self::contentTypes['getEmailInsights'][0])
+    public function getEmailInsightsAsyncWithHttpInfo($email, $refresh = null, string $contentType = self::contentTypes['getEmailInsights'][0])
     {
-        $request = $this->getEmailInsightsRequest($email, $contentType);
+        $request = $this->getEmailInsightsRequest($email, $refresh, $contentType);
         return \Reacon\Sdk\Http\RequestPolicy::send($this->client, $request, $this->config, $this->createHttpClientOption())
             ->then(static fn ($response) => \Reacon\Sdk\Http\RequestPolicy::decode($response, '\Reacon\Sdk\Model\InsightsResponse'));
     }
@@ -205,12 +209,13 @@ class InsightsApi
      * Create request for operation 'getEmailInsights'
      *
      * @param  string $email (required)
+     * @param  bool|null $refresh true asks the platforms again instead of giving the result your team already has. It always costs 10 credits. Default: false. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getEmailInsights'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getEmailInsightsRequest($email, string $contentType = self::contentTypes['getEmailInsights'][0])
+    public function getEmailInsightsRequest($email, $refresh = null, string $contentType = self::contentTypes['getEmailInsights'][0])
     {
 
         // verify the required parameter 'email' is set
@@ -221,6 +226,7 @@ class InsightsApi
         }
 
 
+
         $resourcePath = '/v1/insights/{email}';
         $formParams = [];
         $queryParams = [];
@@ -228,6 +234,15 @@ class InsightsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $refresh,
+            'refresh', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
