@@ -57,6 +57,7 @@ class CreateLeadResponse implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $openAPITypes = [
+        'created' => 'bool',
         'lead' => '\Reacon\Sdk\Model\CreateLeadResponseLead'
     ];
 
@@ -68,6 +69,7 @@ class CreateLeadResponse implements ModelInterface, ArrayAccess, \JsonSerializab
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'created' => null,
         'lead' => null
     ];
 
@@ -77,6 +79,7 @@ class CreateLeadResponse implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'created' => false,
         'lead' => false
     ];
 
@@ -166,6 +169,7 @@ class CreateLeadResponse implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $attributeMap = [
+        'created' => 'created',
         'lead' => 'lead'
     ];
 
@@ -175,6 +179,7 @@ class CreateLeadResponse implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $setters = [
+        'created' => 'setCreated',
         'lead' => 'setLead'
     ];
 
@@ -184,6 +189,7 @@ class CreateLeadResponse implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $getters = [
+        'created' => 'getCreated',
         'lead' => 'getLead'
     ];
 
@@ -244,6 +250,7 @@ class CreateLeadResponse implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('created', $data ?? [], null);
         $this->setIfExists('lead', $data ?? [], null);
     }
 
@@ -291,6 +298,33 @@ class CreateLeadResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets created
+     *
+     * @return bool|null
+     */
+    public function getCreated()
+    {
+        return $this->container['created'];
+    }
+
+    /**
+     * Sets created
+     *
+     * @param bool|null $created false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.
+     *
+     * @return self
+     */
+    public function setCreated($created)
+    {
+        if (is_null($created)) {
+            throw new \InvalidArgumentException('non-nullable created cannot be null');
+        }
+        $this->container['created'] = $created;
+
+        return $this;
+    }
 
     /**
      * Gets lead

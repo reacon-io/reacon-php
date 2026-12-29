@@ -60,6 +60,7 @@ class UpdateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'company' => '\Reacon\Sdk\Model\UpdateLeadRequestCompany',
         'company_addresses' => '\Reacon\Sdk\Model\CompanyListResultsInnerAddressesInner[]',
         'company_founded_on' => 'string',
+        'company_id' => 'string',
         'company_industry' => 'string',
         'company_linkedin' => 'string',
         'company_location' => 'string',
@@ -91,6 +92,7 @@ class UpdateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'company' => null,
         'company_addresses' => null,
         'company_founded_on' => null,
+        'company_id' => 'uuid',
         'company_industry' => null,
         'company_linkedin' => null,
         'company_location' => null,
@@ -120,6 +122,7 @@ class UpdateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'company' => false,
         'company_addresses' => true,
         'company_founded_on' => true,
+        'company_id' => true,
         'company_industry' => true,
         'company_linkedin' => true,
         'company_location' => true,
@@ -229,6 +232,7 @@ class UpdateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'company' => 'company',
         'company_addresses' => 'company_addresses',
         'company_founded_on' => 'company_founded_on',
+        'company_id' => 'company_id',
         'company_industry' => 'company_industry',
         'company_linkedin' => 'company_linkedin',
         'company_location' => 'company_location',
@@ -258,6 +262,7 @@ class UpdateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'company' => 'setCompany',
         'company_addresses' => 'setCompanyAddresses',
         'company_founded_on' => 'setCompanyFoundedOn',
+        'company_id' => 'setCompanyId',
         'company_industry' => 'setCompanyIndustry',
         'company_linkedin' => 'setCompanyLinkedin',
         'company_location' => 'setCompanyLocation',
@@ -287,6 +292,7 @@ class UpdateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'company' => 'getCompany',
         'company_addresses' => 'getCompanyAddresses',
         'company_founded_on' => 'getCompanyFoundedOn',
+        'company_id' => 'getCompanyId',
         'company_industry' => 'getCompanyIndustry',
         'company_linkedin' => 'getCompanyLinkedin',
         'company_location' => 'getCompanyLocation',
@@ -367,6 +373,7 @@ class UpdateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('company', $data ?? [], null);
         $this->setIfExists('company_addresses', $data ?? [], null);
         $this->setIfExists('company_founded_on', $data ?? [], null);
+        $this->setIfExists('company_id', $data ?? [], null);
         $this->setIfExists('company_industry', $data ?? [], null);
         $this->setIfExists('company_linkedin', $data ?? [], null);
         $this->setIfExists('company_location', $data ?? [], null);
@@ -520,6 +527,40 @@ class UpdateLeadRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             }
         }
         $this->container['company_founded_on'] = $company_founded_on;
+
+        return $this;
+    }
+
+    /**
+     * Gets company_id
+     *
+     * @return string|null
+     */
+    public function getCompanyId()
+    {
+        return $this->container['company_id'];
+    }
+
+    /**
+     * Sets company_id
+     *
+     * @param string|null $company_id A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.
+     *
+     * @return self
+     */
+    public function setCompanyId($company_id)
+    {
+        if (is_null($company_id)) {
+            array_push($this->openAPINullablesSetToNull, 'company_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('company_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['company_id'] = $company_id;
 
         return $this;
     }

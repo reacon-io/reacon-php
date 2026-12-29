@@ -58,7 +58,7 @@ class ProductLeadCreateExecution implements ModelInterface, ArrayAccess, \JsonSe
      */
     protected static $openAPITypes = [
         'execution_id' => 'string',
-        'output' => '\Reacon\Sdk\Model\ProductLeadWithAttributes',
+        'output' => '\Reacon\Sdk\Model\ProductCreatedLead',
         'replay' => 'bool',
         'tool' => 'string'
     ];
@@ -374,7 +374,7 @@ class ProductLeadCreateExecution implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets output
      *
-     * @return \Reacon\Sdk\Model\ProductLeadWithAttributes
+     * @return \Reacon\Sdk\Model\ProductCreatedLead
      */
     public function getOutput()
     {
@@ -384,7 +384,7 @@ class ProductLeadCreateExecution implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets output
      *
-     * @param \Reacon\Sdk\Model\ProductLeadWithAttributes $output output
+     * @param \Reacon\Sdk\Model\ProductCreatedLead $output output
      *
      * @return self
      */
