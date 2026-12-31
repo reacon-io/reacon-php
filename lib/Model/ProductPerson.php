@@ -66,6 +66,7 @@ class ProductPerson implements ModelInterface, ArrayAccess, \JsonSerializable
         'location' => 'string',
         'phone' => 'string',
         'position' => 'string',
+        'verification_checked_at' => '\DateTime',
         'verification_status' => 'string'
     ];
 
@@ -86,6 +87,7 @@ class ProductPerson implements ModelInterface, ArrayAccess, \JsonSerializable
         'location' => null,
         'phone' => null,
         'position' => null,
+        'verification_checked_at' => 'date-time',
         'verification_status' => null
     ];
 
@@ -104,6 +106,7 @@ class ProductPerson implements ModelInterface, ArrayAccess, \JsonSerializable
         'location' => true,
         'phone' => true,
         'position' => true,
+        'verification_checked_at' => true,
         'verification_status' => true
     ];
 
@@ -202,6 +205,7 @@ class ProductPerson implements ModelInterface, ArrayAccess, \JsonSerializable
         'location' => 'location',
         'phone' => 'phone',
         'position' => 'position',
+        'verification_checked_at' => 'verificationCheckedAt',
         'verification_status' => 'verificationStatus'
     ];
 
@@ -220,6 +224,7 @@ class ProductPerson implements ModelInterface, ArrayAccess, \JsonSerializable
         'location' => 'setLocation',
         'phone' => 'setPhone',
         'position' => 'setPosition',
+        'verification_checked_at' => 'setVerificationCheckedAt',
         'verification_status' => 'setVerificationStatus'
     ];
 
@@ -238,6 +243,7 @@ class ProductPerson implements ModelInterface, ArrayAccess, \JsonSerializable
         'location' => 'getLocation',
         'phone' => 'getPhone',
         'position' => 'getPosition',
+        'verification_checked_at' => 'getVerificationCheckedAt',
         'verification_status' => 'getVerificationStatus'
     ];
 
@@ -307,6 +313,7 @@ class ProductPerson implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('location', $data ?? [], null);
         $this->setIfExists('phone', $data ?? [], null);
         $this->setIfExists('position', $data ?? [], null);
+        $this->setIfExists('verification_checked_at', $data ?? [], null);
         $this->setIfExists('verification_status', $data ?? [], null);
     }
 
@@ -670,6 +677,40 @@ class ProductPerson implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['position'] = $position;
+
+        return $this;
+    }
+
+    /**
+     * Gets verification_checked_at
+     *
+     * @return \DateTime|null
+     */
+    public function getVerificationCheckedAt()
+    {
+        return $this->container['verification_checked_at'];
+    }
+
+    /**
+     * Sets verification_checked_at
+     *
+     * @param \DateTime|null $verification_checked_at The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
+     *
+     * @return self
+     */
+    public function setVerificationCheckedAt($verification_checked_at)
+    {
+        if (is_null($verification_checked_at)) {
+            array_push($this->openAPINullablesSetToNull, 'verification_checked_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('verification_checked_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['verification_checked_at'] = $verification_checked_at;
 
         return $this;
     }

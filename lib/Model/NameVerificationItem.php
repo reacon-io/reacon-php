@@ -57,6 +57,8 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $openAPITypes = [
+        'checked_at' => '\DateTime',
+        'email' => 'string',
         'error' => 'string',
         'id' => 'string',
         'updated_at' => '\DateTime',
@@ -71,6 +73,8 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'checked_at' => 'date-time',
+        'email' => null,
         'error' => null,
         'id' => null,
         'updated_at' => 'date-time',
@@ -83,6 +87,8 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'checked_at' => false,
+        'email' => false,
         'error' => false,
         'id' => false,
         'updated_at' => false,
@@ -175,6 +181,8 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
+        'checked_at' => 'checkedAt',
+        'email' => 'email',
         'error' => 'error',
         'id' => 'id',
         'updated_at' => 'updatedAt',
@@ -187,6 +195,8 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
+        'checked_at' => 'setCheckedAt',
+        'email' => 'setEmail',
         'error' => 'setError',
         'id' => 'setId',
         'updated_at' => 'setUpdatedAt',
@@ -199,6 +209,8 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
+        'checked_at' => 'getCheckedAt',
+        'email' => 'getEmail',
         'error' => 'getError',
         'id' => 'getId',
         'updated_at' => 'getUpdatedAt',
@@ -262,6 +274,8 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('checked_at', $data ?? [], null);
+        $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
@@ -320,9 +334,64 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
 
 
     /**
+     * Gets checked_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCheckedAt()
+    {
+        return $this->container['checked_at'];
+    }
+
+    /**
+     * Sets checked_at
+     *
+     * @param \DateTime|null $checked_at checked_at
+     *
+     * @return self
+     */
+    public function setCheckedAt($checked_at)
+    {
+        if (is_null($checked_at)) {
+            throw new \InvalidArgumentException('non-nullable checked_at cannot be null');
+        }
+        $this->container['checked_at'] = $checked_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets email
+     *
+     * @return string|null
+     */
+    public function getEmail()
+    {
+        return $this->container['email'];
+    }
+
+    /**
+     * Sets email
+     *
+     * @param string|null $email email
+     *
+     * @return self
+     */
+    public function setEmail($email)
+    {
+        if (is_null($email)) {
+            throw new \InvalidArgumentException('non-nullable email cannot be null');
+        }
+        $this->container['email'] = $email;
+
+        return $this;
+    }
+
+    /**
      * Gets error
      *
      * @return string|null
+     * @deprecated
      */
     public function getError()
     {
@@ -332,9 +401,10 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets error
      *
-     * @param string|null $error error
+     * @param string|null $error No longer sent: verdict unknown says that an address could not be checked.
      *
      * @return self
+     * @deprecated
      */
     public function setError($error)
     {
@@ -413,7 +483,7 @@ class NameVerificationItem implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets verdict
      *
-     * @param string $verdict Known values: deliverable, undeliverable. Clients preserve future values.
+     * @param string $verdict Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.
      *
      * @return self
      */
