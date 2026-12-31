@@ -35,7 +35,7 @@ use \Reacon\Sdk\ObjectSerializer;
  * BatchVerificationItem Class Doc Comment
  *
  * @category Class
- * @description Each item has either result or error. An item failure does not change the batch HTTP 200 status.
+ * @description Each item has one of result, pending or error. pending means the mail server has not answered yet: send that address again after retryAfterSeconds. An item failure does not change the batch HTTP 200 status.
  * @package  Reacon\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,6 +60,7 @@ class BatchVerificationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPITypes = [
         'email' => 'string',
         'error' => '\Reacon\Sdk\Model\BatchVerificationError',
+        'pending' => '\Reacon\Sdk\Model\VerificationPending',
         'result' => '\Reacon\Sdk\Model\VerificationResult',
         'stages' => '\Reacon\Sdk\Model\VerificationStage[]'
     ];
@@ -74,6 +75,7 @@ class BatchVerificationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPIFormats = [
         'email' => 'email',
         'error' => null,
+        'pending' => null,
         'result' => null,
         'stages' => null
     ];
@@ -86,6 +88,7 @@ class BatchVerificationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static array $openAPINullables = [
         'email' => false,
         'error' => false,
+        'pending' => false,
         'result' => false,
         'stages' => false
     ];
@@ -178,6 +181,7 @@ class BatchVerificationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $attributeMap = [
         'email' => 'email',
         'error' => 'error',
+        'pending' => 'pending',
         'result' => 'result',
         'stages' => 'stages'
     ];
@@ -190,6 +194,7 @@ class BatchVerificationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $setters = [
         'email' => 'setEmail',
         'error' => 'setError',
+        'pending' => 'setPending',
         'result' => 'setResult',
         'stages' => 'setStages'
     ];
@@ -202,6 +207,7 @@ class BatchVerificationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $getters = [
         'email' => 'getEmail',
         'error' => 'getError',
+        'pending' => 'getPending',
         'result' => 'getResult',
         'stages' => 'getStages'
     ];
@@ -265,6 +271,7 @@ class BatchVerificationItem implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
+        $this->setIfExists('pending', $data ?? [], null);
         $this->setIfExists('result', $data ?? [], null);
         $this->setIfExists('stages', $data ?? [], null);
     }
@@ -367,6 +374,33 @@ class BatchVerificationItem implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable error cannot be null');
         }
         $this->container['error'] = $error;
+
+        return $this;
+    }
+
+    /**
+     * Gets pending
+     *
+     * @return \Reacon\Sdk\Model\VerificationPending|null
+     */
+    public function getPending()
+    {
+        return $this->container['pending'];
+    }
+
+    /**
+     * Sets pending
+     *
+     * @param \Reacon\Sdk\Model\VerificationPending|null $pending pending
+     *
+     * @return self
+     */
+    public function setPending($pending)
+    {
+        if (is_null($pending)) {
+            throw new \InvalidArgumentException('non-nullable pending cannot be null');
+        }
+        $this->container['pending'] = $pending;
 
         return $this;
     }

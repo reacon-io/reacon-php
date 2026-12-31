@@ -58,10 +58,14 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $openAPITypes = [
         'accepts_all' => 'bool',
+        'answer' => 'string',
         'cached' => 'bool',
         'cache_policy' => 'string',
         'catch_all' => 'bool',
+        'checked_at' => '\DateTime',
         'disposable' => 'bool',
+        'disposable_checked' => 'bool',
+        'last_clear' => '\Reacon\Sdk\Model\LastClearResult',
         'mx_host' => 'string',
         'resolved_ip' => 'string',
         'score' => 'float',
@@ -77,10 +81,14 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $openAPIFormats = [
         'accepts_all' => null,
+        'answer' => null,
         'cached' => null,
         'cache_policy' => null,
         'catch_all' => null,
+        'checked_at' => 'date-time',
         'disposable' => null,
+        'disposable_checked' => null,
+        'last_clear' => null,
         'mx_host' => null,
         'resolved_ip' => null,
         'score' => null,
@@ -94,10 +102,14 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static array $openAPINullables = [
         'accepts_all' => true,
+        'answer' => false,
         'cached' => false,
         'cache_policy' => false,
         'catch_all' => false,
+        'checked_at' => false,
         'disposable' => false,
+        'disposable_checked' => false,
+        'last_clear' => false,
         'mx_host' => false,
         'resolved_ip' => false,
         'score' => false,
@@ -191,10 +203,14 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $attributeMap = [
         'accepts_all' => 'acceptsAll',
+        'answer' => 'answer',
         'cached' => 'cached',
         'cache_policy' => 'cachePolicy',
         'catch_all' => 'catchAll',
+        'checked_at' => 'checkedAt',
         'disposable' => 'disposable',
+        'disposable_checked' => 'disposableChecked',
+        'last_clear' => 'lastClear',
         'mx_host' => 'mxHost',
         'resolved_ip' => 'resolvedIp',
         'score' => 'score',
@@ -208,10 +224,14 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $setters = [
         'accepts_all' => 'setAcceptsAll',
+        'answer' => 'setAnswer',
         'cached' => 'setCached',
         'cache_policy' => 'setCachePolicy',
         'catch_all' => 'setCatchAll',
+        'checked_at' => 'setCheckedAt',
         'disposable' => 'setDisposable',
+        'disposable_checked' => 'setDisposableChecked',
+        'last_clear' => 'setLastClear',
         'mx_host' => 'setMxHost',
         'resolved_ip' => 'setResolvedIp',
         'score' => 'setScore',
@@ -225,10 +245,14 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $getters = [
         'accepts_all' => 'getAcceptsAll',
+        'answer' => 'getAnswer',
         'cached' => 'getCached',
         'cache_policy' => 'getCachePolicy',
         'catch_all' => 'getCatchAll',
+        'checked_at' => 'getCheckedAt',
         'disposable' => 'getDisposable',
+        'disposable_checked' => 'getDisposableChecked',
+        'last_clear' => 'getLastClear',
         'mx_host' => 'getMxHost',
         'resolved_ip' => 'getResolvedIp',
         'score' => 'getScore',
@@ -293,10 +317,14 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
     public function __construct(?array $data = null)
     {
         $this->setIfExists('accepts_all', $data ?? [], null);
+        $this->setIfExists('answer', $data ?? [], null);
         $this->setIfExists('cached', $data ?? [], null);
         $this->setIfExists('cache_policy', $data ?? [], null);
         $this->setIfExists('catch_all', $data ?? [], null);
+        $this->setIfExists('checked_at', $data ?? [], null);
         $this->setIfExists('disposable', $data ?? [], null);
+        $this->setIfExists('disposable_checked', $data ?? [], null);
+        $this->setIfExists('last_clear', $data ?? [], null);
         $this->setIfExists('mx_host', $data ?? [], null);
         $this->setIfExists('resolved_ip', $data ?? [], null);
         $this->setIfExists('score', $data ?? [], null);
@@ -392,6 +420,33 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets answer
+     *
+     * @return string|null
+     */
+    public function getAnswer()
+    {
+        return $this->container['answer'];
+    }
+
+    /**
+     * Sets answer
+     *
+     * @param string|null $answer What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.
+     *
+     * @return self
+     */
+    public function setAnswer($answer)
+    {
+        if (is_null($answer)) {
+            throw new \InvalidArgumentException('non-nullable answer cannot be null');
+        }
+        $this->container['answer'] = $answer;
+
+        return $this;
+    }
+
+    /**
      * Gets cached
      *
      * @return bool|null
@@ -473,6 +528,33 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets checked_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCheckedAt()
+    {
+        return $this->container['checked_at'];
+    }
+
+    /**
+     * Sets checked_at
+     *
+     * @param \DateTime|null $checked_at When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.
+     *
+     * @return self
+     */
+    public function setCheckedAt($checked_at)
+    {
+        if (is_null($checked_at)) {
+            throw new \InvalidArgumentException('non-nullable checked_at cannot be null');
+        }
+        $this->container['checked_at'] = $checked_at;
+
+        return $this;
+    }
+
+    /**
      * Gets disposable
      *
      * @return bool
@@ -485,7 +567,7 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets disposable
      *
-     * @param bool $disposable disposable
+     * @param bool $disposable Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.
      *
      * @return self
      */
@@ -495,6 +577,60 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable disposable cannot be null');
         }
         $this->container['disposable'] = $disposable;
+
+        return $this;
+    }
+
+    /**
+     * Gets disposable_checked
+     *
+     * @return bool|null
+     */
+    public function getDisposableChecked()
+    {
+        return $this->container['disposable_checked'];
+    }
+
+    /**
+     * Sets disposable_checked
+     *
+     * @param bool|null $disposable_checked Whether disposable was really tested. When it is false or missing, disposable says nothing.
+     *
+     * @return self
+     */
+    public function setDisposableChecked($disposable_checked)
+    {
+        if (is_null($disposable_checked)) {
+            throw new \InvalidArgumentException('non-nullable disposable_checked cannot be null');
+        }
+        $this->container['disposable_checked'] = $disposable_checked;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_clear
+     *
+     * @return \Reacon\Sdk\Model\LastClearResult|null
+     */
+    public function getLastClear()
+    {
+        return $this->container['last_clear'];
+    }
+
+    /**
+     * Sets last_clear
+     *
+     * @param \Reacon\Sdk\Model\LastClearResult|null $last_clear last_clear
+     *
+     * @return self
+     */
+    public function setLastClear($last_clear)
+    {
+        if (is_null($last_clear)) {
+            throw new \InvalidArgumentException('non-nullable last_clear cannot be null');
+        }
+        $this->container['last_clear'] = $last_clear;
 
         return $this;
     }

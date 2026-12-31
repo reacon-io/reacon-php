@@ -59,7 +59,9 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPITypes = [
         'code' => 'string',
         'error' => 'string',
+        'last_clear' => '\Reacon\Sdk\Model\LastClearResult',
         'remaining_credits' => 'float',
+        'retry_after_seconds' => 'int',
         'status' => 'int',
         'updated_at' => '\DateTime'
     ];
@@ -74,7 +76,9 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPIFormats = [
         'code' => null,
         'error' => null,
+        'last_clear' => null,
         'remaining_credits' => null,
+        'retry_after_seconds' => null,
         'status' => null,
         'updated_at' => 'date-time'
     ];
@@ -87,7 +91,9 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
     protected static array $openAPINullables = [
         'code' => false,
         'error' => false,
+        'last_clear' => false,
         'remaining_credits' => false,
+        'retry_after_seconds' => false,
         'status' => false,
         'updated_at' => false
     ];
@@ -180,7 +186,9 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $attributeMap = [
         'code' => 'code',
         'error' => 'error',
+        'last_clear' => 'lastClear',
         'remaining_credits' => 'remainingCredits',
+        'retry_after_seconds' => 'retryAfterSeconds',
         'status' => 'status',
         'updated_at' => 'updatedAt'
     ];
@@ -193,7 +201,9 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $setters = [
         'code' => 'setCode',
         'error' => 'setError',
+        'last_clear' => 'setLastClear',
         'remaining_credits' => 'setRemainingCredits',
+        'retry_after_seconds' => 'setRetryAfterSeconds',
         'status' => 'setStatus',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -206,7 +216,9 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $getters = [
         'code' => 'getCode',
         'error' => 'getError',
+        'last_clear' => 'getLastClear',
         'remaining_credits' => 'getRemainingCredits',
+        'retry_after_seconds' => 'getRetryAfterSeconds',
         'status' => 'getStatus',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -270,7 +282,9 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
     {
         $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
+        $this->setIfExists('last_clear', $data ?? [], null);
         $this->setIfExists('remaining_credits', $data ?? [], null);
+        $this->setIfExists('retry_after_seconds', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -308,6 +322,10 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
         if ($this->container['error'] === null) {
             $invalidProperties[] = "'error' can't be null";
         }
+        if (!is_null($this->container['retry_after_seconds']) && ($this->container['retry_after_seconds'] < 1)) {
+            $invalidProperties[] = "invalid value for 'retry_after_seconds', must be bigger than or equal to 1.";
+        }
+
         if ($this->container['updated_at'] === null) {
             $invalidProperties[] = "'updated_at' can't be null";
         }
@@ -381,6 +399,33 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
+     * Gets last_clear
+     *
+     * @return \Reacon\Sdk\Model\LastClearResult|null
+     */
+    public function getLastClear()
+    {
+        return $this->container['last_clear'];
+    }
+
+    /**
+     * Sets last_clear
+     *
+     * @param \Reacon\Sdk\Model\LastClearResult|null $last_clear last_clear
+     *
+     * @return self
+     */
+    public function setLastClear($last_clear)
+    {
+        if (is_null($last_clear)) {
+            throw new \InvalidArgumentException('non-nullable last_clear cannot be null');
+        }
+        $this->container['last_clear'] = $last_clear;
+
+        return $this;
+    }
+
+    /**
      * Gets remaining_credits
      *
      * @return float|null
@@ -403,6 +448,37 @@ class VerificationStreamError implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable remaining_credits cannot be null');
         }
         $this->container['remaining_credits'] = $remaining_credits;
+
+        return $this;
+    }
+
+    /**
+     * Gets retry_after_seconds
+     *
+     * @return int|null
+     */
+    public function getRetryAfterSeconds()
+    {
+        return $this->container['retry_after_seconds'];
+    }
+
+    /**
+     * Sets retry_after_seconds
+     *
+     * @param int|null $retry_after_seconds Seconds to wait before sending the request again; the same as the Retry-After header.
+     *
+     * @return self
+     */
+    public function setRetryAfterSeconds($retry_after_seconds)
+    {
+        if (is_null($retry_after_seconds)) {
+            throw new \InvalidArgumentException('non-nullable retry_after_seconds cannot be null');
+        }
+        if (($retry_after_seconds < 1)) {
+            throw new \InvalidArgumentException('invalid value for $retry_after_seconds when calling VerificationStreamError., must be bigger than or equal to 1.');
+        }
+
+        $this->container['retry_after_seconds'] = $retry_after_seconds;
 
         return $this;
     }

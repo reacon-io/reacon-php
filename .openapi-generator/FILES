@@ -169,6 +169,7 @@ lib/Model/IntegrationProviderList.php
 lib/Model/IntegrationProviderListProvidersInner.php
 lib/Model/IntegrationProviderListProvidersInnerConnectability.php
 lib/Model/IntegrationProviderListProvidersInnerReadiness.php
+lib/Model/LastClearResult.php
 lib/Model/LeadExportInner.php
 lib/Model/LeadExportInnerCompany.php
 lib/Model/LeadExportInnerPerson.php
@@ -670,6 +671,7 @@ lib/Model/UpdateLeadResponse.php
 lib/Model/UpdateLeadResponseLead.php
 lib/Model/UpdateSheetWorkflowStateRequest.php
 lib/Model/VerificationFinal.php
+lib/Model/VerificationPending.php
 lib/Model/VerificationProgress.php
 lib/Model/VerificationResponse.php
 lib/Model/VerificationResult.php

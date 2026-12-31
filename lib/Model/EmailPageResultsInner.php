@@ -77,6 +77,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'sources' => '\Reacon\Sdk\Model\EmailPageResultsInnerSourcesInner[]',
         'sources_next_cursor' => 'string',
         'status' => 'string',
+        'status_checked_at' => 'string',
         'updated_at' => 'string'
     ];
 
@@ -108,6 +109,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'sources' => null,
         'sources_next_cursor' => null,
         'status' => null,
+        'status_checked_at' => null,
         'updated_at' => null
     ];
 
@@ -137,6 +139,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'sources' => false,
         'sources_next_cursor' => true,
         'status' => false,
+        'status_checked_at' => true,
         'updated_at' => false
     ];
 
@@ -246,6 +249,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'sources' => 'sources',
         'sources_next_cursor' => 'sourcesNextCursor',
         'status' => 'status',
+        'status_checked_at' => 'status_checked_at',
         'updated_at' => 'updated_at'
     ];
 
@@ -275,6 +279,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'sources' => 'setSources',
         'sources_next_cursor' => 'setSourcesNextCursor',
         'status' => 'setStatus',
+        'status_checked_at' => 'setStatusCheckedAt',
         'updated_at' => 'setUpdatedAt'
     ];
 
@@ -304,6 +309,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'sources' => 'getSources',
         'sources_next_cursor' => 'getSourcesNextCursor',
         'status' => 'getStatus',
+        'status_checked_at' => 'getStatusCheckedAt',
         'updated_at' => 'getUpdatedAt'
     ];
 
@@ -384,6 +390,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('sources', $data ?? [], null);
         $this->setIfExists('sources_next_cursor', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('status_checked_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
 
@@ -1059,6 +1066,40 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets status_checked_at
+     *
+     * @return string|null
+     */
+    public function getStatusCheckedAt()
+    {
+        return $this->container['status_checked_at'];
+    }
+
+    /**
+     * Sets status_checked_at
+     *
+     * @param string|null $status_checked_at status_checked_at
+     *
+     * @return self
+     */
+    public function setStatusCheckedAt($status_checked_at)
+    {
+        if (is_null($status_checked_at)) {
+            array_push($this->openAPINullablesSetToNull, 'status_checked_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('status_checked_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['status_checked_at'] = $status_checked_at;
 
         return $this;
     }

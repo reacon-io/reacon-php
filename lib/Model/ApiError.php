@@ -61,9 +61,11 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
         'details' => 'string',
         'error' => 'string',
         'issues' => '\Reacon\Sdk\Model\ApiValidationIssue[]',
+        'last_clear' => '\Reacon\Sdk\Model\LastClearResult',
         'message' => 'string',
         'remaining_credits' => 'float',
         'request_id' => 'string',
+        'retry_after_seconds' => 'int',
         'status_code' => 'int',
         'updated_at' => '\DateTime'
     ];
@@ -80,9 +82,11 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
         'details' => null,
         'error' => null,
         'issues' => null,
+        'last_clear' => null,
         'message' => null,
         'remaining_credits' => null,
         'request_id' => null,
+        'retry_after_seconds' => null,
         'status_code' => null,
         'updated_at' => 'date-time'
     ];
@@ -97,9 +101,11 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
         'details' => false,
         'error' => false,
         'issues' => false,
+        'last_clear' => false,
         'message' => false,
         'remaining_credits' => false,
         'request_id' => false,
+        'retry_after_seconds' => false,
         'status_code' => false,
         'updated_at' => false
     ];
@@ -194,9 +200,11 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
         'details' => 'details',
         'error' => 'error',
         'issues' => 'issues',
+        'last_clear' => 'lastClear',
         'message' => 'message',
         'remaining_credits' => 'remainingCredits',
         'request_id' => 'requestId',
+        'retry_after_seconds' => 'retryAfterSeconds',
         'status_code' => 'statusCode',
         'updated_at' => 'updatedAt'
     ];
@@ -211,9 +219,11 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
         'details' => 'setDetails',
         'error' => 'setError',
         'issues' => 'setIssues',
+        'last_clear' => 'setLastClear',
         'message' => 'setMessage',
         'remaining_credits' => 'setRemainingCredits',
         'request_id' => 'setRequestId',
+        'retry_after_seconds' => 'setRetryAfterSeconds',
         'status_code' => 'setStatusCode',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -228,9 +238,11 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
         'details' => 'getDetails',
         'error' => 'getError',
         'issues' => 'getIssues',
+        'last_clear' => 'getLastClear',
         'message' => 'getMessage',
         'remaining_credits' => 'getRemainingCredits',
         'request_id' => 'getRequestId',
+        'retry_after_seconds' => 'getRetryAfterSeconds',
         'status_code' => 'getStatusCode',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -296,9 +308,11 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('details', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('issues', $data ?? [], null);
+        $this->setIfExists('last_clear', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('remaining_credits', $data ?? [], null);
         $this->setIfExists('request_id', $data ?? [], null);
+        $this->setIfExists('retry_after_seconds', $data ?? [], null);
         $this->setIfExists('status_code', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -333,6 +347,10 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['error'] === null) {
             $invalidProperties[] = "'error' can't be null";
         }
+        if (!is_null($this->container['retry_after_seconds']) && ($this->container['retry_after_seconds'] < 1)) {
+            $invalidProperties[] = "invalid value for 'retry_after_seconds', must be bigger than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -457,6 +475,33 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets last_clear
+     *
+     * @return \Reacon\Sdk\Model\LastClearResult|null
+     */
+    public function getLastClear()
+    {
+        return $this->container['last_clear'];
+    }
+
+    /**
+     * Sets last_clear
+     *
+     * @param \Reacon\Sdk\Model\LastClearResult|null $last_clear last_clear
+     *
+     * @return self
+     */
+    public function setLastClear($last_clear)
+    {
+        if (is_null($last_clear)) {
+            throw new \InvalidArgumentException('non-nullable last_clear cannot be null');
+        }
+        $this->container['last_clear'] = $last_clear;
+
+        return $this;
+    }
+
+    /**
      * Gets message
      *
      * @return string|null
@@ -533,6 +578,37 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable request_id cannot be null');
         }
         $this->container['request_id'] = $request_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets retry_after_seconds
+     *
+     * @return int|null
+     */
+    public function getRetryAfterSeconds()
+    {
+        return $this->container['retry_after_seconds'];
+    }
+
+    /**
+     * Sets retry_after_seconds
+     *
+     * @param int|null $retry_after_seconds Seconds to wait before sending the request again; the same as the Retry-After header.
+     *
+     * @return self
+     */
+    public function setRetryAfterSeconds($retry_after_seconds)
+    {
+        if (is_null($retry_after_seconds)) {
+            throw new \InvalidArgumentException('non-nullable retry_after_seconds cannot be null');
+        }
+        if (($retry_after_seconds < 1)) {
+            throw new \InvalidArgumentException('invalid value for $retry_after_seconds when calling ApiError., must be bigger than or equal to 1.');
+        }
+
+        $this->container['retry_after_seconds'] = $retry_after_seconds;
 
         return $this;
     }

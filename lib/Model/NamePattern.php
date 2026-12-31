@@ -58,7 +58,8 @@ class NamePattern implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'pattern' => 'string',
-        'score' => 'float'
+        'score' => 'float',
+        'seen' => 'int'
     ];
 
     /**
@@ -70,7 +71,8 @@ class NamePattern implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'pattern' => null,
-        'score' => null
+        'score' => null,
+        'seen' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class NamePattern implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'pattern' => false,
-        'score' => false
+        'score' => false,
+        'seen' => false
     ];
 
     /**
@@ -170,7 +173,8 @@ class NamePattern implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'pattern' => 'pattern',
-        'score' => 'score'
+        'score' => 'score',
+        'seen' => 'seen'
     ];
 
     /**
@@ -180,7 +184,8 @@ class NamePattern implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'pattern' => 'setPattern',
-        'score' => 'setScore'
+        'score' => 'setScore',
+        'seen' => 'setSeen'
     ];
 
     /**
@@ -190,7 +195,8 @@ class NamePattern implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'pattern' => 'getPattern',
-        'score' => 'getScore'
+        'score' => 'getScore',
+        'seen' => 'getSeen'
     ];
 
     /**
@@ -252,6 +258,7 @@ class NamePattern implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('pattern', $data ?? [], null);
         $this->setIfExists('score', $data ?? [], null);
+        $this->setIfExists('seen', $data ?? [], null);
     }
 
     /**
@@ -352,6 +359,33 @@ class NamePattern implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable score cannot be null');
         }
         $this->container['score'] = $score;
+
+        return $this;
+    }
+
+    /**
+     * Gets seen
+     *
+     * @return int|null
+     */
+    public function getSeen()
+    {
+        return $this->container['seen'];
+    }
+
+    /**
+     * Sets seen
+     *
+     * @param int|null $seen seen
+     *
+     * @return self
+     */
+    public function setSeen($seen)
+    {
+        if (is_null($seen)) {
+            throw new \InvalidArgumentException('non-nullable seen cannot be null');
+        }
+        $this->container['seen'] = $seen;
 
         return $this;
     }
