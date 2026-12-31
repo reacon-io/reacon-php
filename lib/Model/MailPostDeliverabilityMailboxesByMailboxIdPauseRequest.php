@@ -310,7 +310,7 @@ class MailPostDeliverabilityMailboxesByMailboxIdPauseRequest implements ModelInt
     /**
      * Sets reason
      *
-     * @param string|null $reason reason
+     * @param string|null $reason Additional server validation applies; this structural schema does not express every contextual or cross-field rule.
      *
      * @return self
      */
