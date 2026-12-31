@@ -57,6 +57,7 @@ class DomainCompanyContext implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $openAPITypes = [
+        'accounts' => '\Reacon\Sdk\Model\InsightAccounts',
         'company' => '\Reacon\Sdk\Model\DomainCompanyContextCompany',
         'domain' => 'string'
     ];
@@ -69,6 +70,7 @@ class DomainCompanyContext implements ModelInterface, ArrayAccess, \JsonSerializ
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'accounts' => null,
         'company' => null,
         'domain' => null
     ];
@@ -79,6 +81,7 @@ class DomainCompanyContext implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'accounts' => false,
         'company' => true,
         'domain' => false
     ];
@@ -169,6 +172,7 @@ class DomainCompanyContext implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
+        'accounts' => 'accounts',
         'company' => 'company',
         'domain' => 'domain'
     ];
@@ -179,6 +183,7 @@ class DomainCompanyContext implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
+        'accounts' => 'setAccounts',
         'company' => 'setCompany',
         'domain' => 'setDomain'
     ];
@@ -189,6 +194,7 @@ class DomainCompanyContext implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
+        'accounts' => 'getAccounts',
         'company' => 'getCompany',
         'domain' => 'getDomain'
     ];
@@ -250,6 +256,7 @@ class DomainCompanyContext implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('accounts', $data ?? [], null);
         $this->setIfExists('company', $data ?? [], null);
         $this->setIfExists('domain', $data ?? [], null);
     }
@@ -301,6 +308,33 @@ class DomainCompanyContext implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets accounts
+     *
+     * @return \Reacon\Sdk\Model\InsightAccounts|null
+     */
+    public function getAccounts()
+    {
+        return $this->container['accounts'];
+    }
+
+    /**
+     * Sets accounts
+     *
+     * @param \Reacon\Sdk\Model\InsightAccounts|null $accounts accounts
+     *
+     * @return self
+     */
+    public function setAccounts($accounts)
+    {
+        if (is_null($accounts)) {
+            throw new \InvalidArgumentException('non-nullable accounts cannot be null');
+        }
+        $this->container['accounts'] = $accounts;
+
+        return $this;
+    }
 
     /**
      * Gets company

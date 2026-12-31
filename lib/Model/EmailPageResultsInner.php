@@ -65,6 +65,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'first_name' => 'string',
         'first_seen' => 'string',
         'full_name' => 'string',
+        'has_accounts' => 'bool',
         'id' => 'string',
         'last_name' => 'string',
         'last_seen' => 'string',
@@ -97,6 +98,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'first_name' => null,
         'first_seen' => null,
         'full_name' => null,
+        'has_accounts' => null,
         'id' => null,
         'last_name' => null,
         'last_seen' => null,
@@ -127,6 +129,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'first_name' => true,
         'first_seen' => false,
         'full_name' => true,
+        'has_accounts' => false,
         'id' => false,
         'last_name' => true,
         'last_seen' => false,
@@ -237,6 +240,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'first_name' => 'first_name',
         'first_seen' => 'first_seen',
         'full_name' => 'full_name',
+        'has_accounts' => 'has_accounts',
         'id' => 'id',
         'last_name' => 'last_name',
         'last_seen' => 'last_seen',
@@ -267,6 +271,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'first_name' => 'setFirstName',
         'first_seen' => 'setFirstSeen',
         'full_name' => 'setFullName',
+        'has_accounts' => 'setHasAccounts',
         'id' => 'setId',
         'last_name' => 'setLastName',
         'last_seen' => 'setLastSeen',
@@ -297,6 +302,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'first_name' => 'getFirstName',
         'first_seen' => 'getFirstSeen',
         'full_name' => 'getFullName',
+        'has_accounts' => 'getHasAccounts',
         'id' => 'getId',
         'last_name' => 'getLastName',
         'last_seen' => 'getLastSeen',
@@ -378,6 +384,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('first_name', $data ?? [], null);
         $this->setIfExists('first_seen', $data ?? [], null);
         $this->setIfExists('full_name', $data ?? [], null);
+        $this->setIfExists('has_accounts', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('last_name', $data ?? [], null);
         $this->setIfExists('last_seen', $data ?? [], null);
@@ -710,6 +717,33 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['full_name'] = $full_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets has_accounts
+     *
+     * @return bool|null
+     */
+    public function getHasAccounts()
+    {
+        return $this->container['has_accounts'];
+    }
+
+    /**
+     * Sets has_accounts
+     *
+     * @param bool|null $has_accounts Whether this email is known to have an account on a platform, from the last 30 days. Web insights says where. false: none is known.
+     *
+     * @return self
+     */
+    public function setHasAccounts($has_accounts)
+    {
+        if (is_null($has_accounts)) {
+            throw new \InvalidArgumentException('non-nullable has_accounts cannot be null');
+        }
+        $this->container['has_accounts'] = $has_accounts;
 
         return $this;
     }
