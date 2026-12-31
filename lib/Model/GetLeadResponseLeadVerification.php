@@ -58,7 +58,8 @@ class GetLeadResponseLeadVerification implements ModelInterface, ArrayAccess, \J
      */
     protected static $openAPITypes = [
         'confidence_score' => 'float',
-        'status' => 'string'
+        'status' => 'string',
+        'verified_at' => '\DateTime'
     ];
 
     /**
@@ -70,7 +71,8 @@ class GetLeadResponseLeadVerification implements ModelInterface, ArrayAccess, \J
      */
     protected static $openAPIFormats = [
         'confidence_score' => null,
-        'status' => null
+        'status' => null,
+        'verified_at' => 'date-time'
     ];
 
     /**
@@ -80,7 +82,8 @@ class GetLeadResponseLeadVerification implements ModelInterface, ArrayAccess, \J
      */
     protected static array $openAPINullables = [
         'confidence_score' => true,
-        'status' => true
+        'status' => true,
+        'verified_at' => true
     ];
 
     /**
@@ -170,7 +173,8 @@ class GetLeadResponseLeadVerification implements ModelInterface, ArrayAccess, \J
      */
     protected static $attributeMap = [
         'confidence_score' => 'confidence_score',
-        'status' => 'status'
+        'status' => 'status',
+        'verified_at' => 'verified_at'
     ];
 
     /**
@@ -180,7 +184,8 @@ class GetLeadResponseLeadVerification implements ModelInterface, ArrayAccess, \J
      */
     protected static $setters = [
         'confidence_score' => 'setConfidenceScore',
-        'status' => 'setStatus'
+        'status' => 'setStatus',
+        'verified_at' => 'setVerifiedAt'
     ];
 
     /**
@@ -190,7 +195,8 @@ class GetLeadResponseLeadVerification implements ModelInterface, ArrayAccess, \J
      */
     protected static $getters = [
         'confidence_score' => 'getConfidenceScore',
-        'status' => 'getStatus'
+        'status' => 'getStatus',
+        'verified_at' => 'getVerifiedAt'
     ];
 
     /**
@@ -252,6 +258,7 @@ class GetLeadResponseLeadVerification implements ModelInterface, ArrayAccess, \J
     {
         $this->setIfExists('confidence_score', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('verified_at', $data ?? [], null);
     }
 
     /**
@@ -366,6 +373,40 @@ class GetLeadResponseLeadVerification implements ModelInterface, ArrayAccess, \J
             }
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets verified_at
+     *
+     * @return \DateTime|null
+     */
+    public function getVerifiedAt()
+    {
+        return $this->container['verified_at'];
+    }
+
+    /**
+     * Sets verified_at
+     *
+     * @param \DateTime|null $verified_at verified_at
+     *
+     * @return self
+     */
+    public function setVerifiedAt($verified_at)
+    {
+        if (is_null($verified_at)) {
+            array_push($this->openAPINullablesSetToNull, 'verified_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('verified_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['verified_at'] = $verified_at;
 
         return $this;
     }

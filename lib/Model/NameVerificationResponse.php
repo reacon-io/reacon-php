@@ -58,8 +58,13 @@ class NameVerificationResponse implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $openAPITypes = [
         'global_stages' => '\Reacon\Sdk\Model\VerificationStage[]',
+        'message' => 'string',
+        'next_retry_at' => '\DateTime',
         'patterns' => '\Reacon\Sdk\Model\NamePattern[]',
-        'results' => '\Reacon\Sdk\Model\NameVerificationItem[]'
+        'results' => '\Reacon\Sdk\Model\NameVerificationItem[]',
+        'retry_after_seconds' => 'int',
+        'state' => 'string',
+        'updated_at' => '\DateTime'
     ];
 
     /**
@@ -71,8 +76,13 @@ class NameVerificationResponse implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $openAPIFormats = [
         'global_stages' => null,
+        'message' => null,
+        'next_retry_at' => 'date-time',
         'patterns' => null,
-        'results' => null
+        'results' => null,
+        'retry_after_seconds' => null,
+        'state' => null,
+        'updated_at' => 'date-time'
     ];
 
     /**
@@ -82,8 +92,13 @@ class NameVerificationResponse implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static array $openAPINullables = [
         'global_stages' => false,
+        'message' => false,
+        'next_retry_at' => false,
         'patterns' => false,
-        'results' => false
+        'results' => false,
+        'retry_after_seconds' => false,
+        'state' => false,
+        'updated_at' => false
     ];
 
     /**
@@ -173,8 +188,13 @@ class NameVerificationResponse implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $attributeMap = [
         'global_stages' => 'globalStages',
+        'message' => 'message',
+        'next_retry_at' => 'nextRetryAt',
         'patterns' => 'patterns',
-        'results' => 'results'
+        'results' => 'results',
+        'retry_after_seconds' => 'retryAfterSeconds',
+        'state' => 'state',
+        'updated_at' => 'updatedAt'
     ];
 
     /**
@@ -184,8 +204,13 @@ class NameVerificationResponse implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $setters = [
         'global_stages' => 'setGlobalStages',
+        'message' => 'setMessage',
+        'next_retry_at' => 'setNextRetryAt',
         'patterns' => 'setPatterns',
-        'results' => 'setResults'
+        'results' => 'setResults',
+        'retry_after_seconds' => 'setRetryAfterSeconds',
+        'state' => 'setState',
+        'updated_at' => 'setUpdatedAt'
     ];
 
     /**
@@ -195,8 +220,13 @@ class NameVerificationResponse implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $getters = [
         'global_stages' => 'getGlobalStages',
+        'message' => 'getMessage',
+        'next_retry_at' => 'getNextRetryAt',
         'patterns' => 'getPatterns',
-        'results' => 'getResults'
+        'results' => 'getResults',
+        'retry_after_seconds' => 'getRetryAfterSeconds',
+        'state' => 'getState',
+        'updated_at' => 'getUpdatedAt'
     ];
 
     /**
@@ -257,8 +287,13 @@ class NameVerificationResponse implements ModelInterface, ArrayAccess, \JsonSeri
     public function __construct(?array $data = null)
     {
         $this->setIfExists('global_stages', $data ?? [], null);
+        $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('next_retry_at', $data ?? [], null);
         $this->setIfExists('patterns', $data ?? [], null);
         $this->setIfExists('results', $data ?? [], null);
+        $this->setIfExists('retry_after_seconds', $data ?? [], null);
+        $this->setIfExists('state', $data ?? [], null);
+        $this->setIfExists('updated_at', $data ?? [], null);
     }
 
     /**
@@ -340,6 +375,60 @@ class NameVerificationResponse implements ModelInterface, ArrayAccess, \JsonSeri
     }
 
     /**
+     * Gets message
+     *
+     * @return string|null
+     */
+    public function getMessage()
+    {
+        return $this->container['message'];
+    }
+
+    /**
+     * Sets message
+     *
+     * @param string|null $message message
+     *
+     * @return self
+     */
+    public function setMessage($message)
+    {
+        if (is_null($message)) {
+            throw new \InvalidArgumentException('non-nullable message cannot be null');
+        }
+        $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets next_retry_at
+     *
+     * @return \DateTime|null
+     */
+    public function getNextRetryAt()
+    {
+        return $this->container['next_retry_at'];
+    }
+
+    /**
+     * Sets next_retry_at
+     *
+     * @param \DateTime|null $next_retry_at next_retry_at
+     *
+     * @return self
+     */
+    public function setNextRetryAt($next_retry_at)
+    {
+        if (is_null($next_retry_at)) {
+            throw new \InvalidArgumentException('non-nullable next_retry_at cannot be null');
+        }
+        $this->container['next_retry_at'] = $next_retry_at;
+
+        return $this;
+    }
+
+    /**
      * Gets patterns
      *
      * @return \Reacon\Sdk\Model\NamePattern[]
@@ -389,6 +478,87 @@ class NameVerificationResponse implements ModelInterface, ArrayAccess, \JsonSeri
             throw new \InvalidArgumentException('non-nullable results cannot be null');
         }
         $this->container['results'] = $results;
+
+        return $this;
+    }
+
+    /**
+     * Gets retry_after_seconds
+     *
+     * @return int|null
+     */
+    public function getRetryAfterSeconds()
+    {
+        return $this->container['retry_after_seconds'];
+    }
+
+    /**
+     * Sets retry_after_seconds
+     *
+     * @param int|null $retry_after_seconds retry_after_seconds
+     *
+     * @return self
+     */
+    public function setRetryAfterSeconds($retry_after_seconds)
+    {
+        if (is_null($retry_after_seconds)) {
+            throw new \InvalidArgumentException('non-nullable retry_after_seconds cannot be null');
+        }
+        $this->container['retry_after_seconds'] = $retry_after_seconds;
+
+        return $this;
+    }
+
+    /**
+     * Gets state
+     *
+     * @return string|null
+     */
+    public function getState()
+    {
+        return $this->container['state'];
+    }
+
+    /**
+     * Sets state
+     *
+     * @param string|null $state Known values: queued, processing. Clients preserve future values.
+     *
+     * @return self
+     */
+    public function setState($state)
+    {
+        if (is_null($state)) {
+            throw new \InvalidArgumentException('non-nullable state cannot be null');
+        }
+        $this->container['state'] = $state;
+
+        return $this;
+    }
+
+    /**
+     * Gets updated_at
+     *
+     * @return \DateTime|null
+     */
+    public function getUpdatedAt()
+    {
+        return $this->container['updated_at'];
+    }
+
+    /**
+     * Sets updated_at
+     *
+     * @param \DateTime|null $updated_at updated_at
+     *
+     * @return self
+     */
+    public function setUpdatedAt($updated_at)
+    {
+        if (is_null($updated_at)) {
+            throw new \InvalidArgumentException('non-nullable updated_at cannot be null');
+        }
+        $this->container['updated_at'] = $updated_at;
 
         return $this;
     }

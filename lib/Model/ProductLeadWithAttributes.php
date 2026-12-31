@@ -67,6 +67,7 @@ class ProductLeadWithAttributes implements ModelInterface, ArrayAccess, \JsonSer
         'position' => 'string',
         'tags' => 'string[]',
         'updated_at' => '\DateTime',
+        'verification_checked_at' => '\DateTime',
         'verification_status' => 'string'
     ];
 
@@ -88,6 +89,7 @@ class ProductLeadWithAttributes implements ModelInterface, ArrayAccess, \JsonSer
         'position' => null,
         'tags' => null,
         'updated_at' => 'date-time',
+        'verification_checked_at' => 'date-time',
         'verification_status' => null
     ];
 
@@ -107,6 +109,7 @@ class ProductLeadWithAttributes implements ModelInterface, ArrayAccess, \JsonSer
         'position' => true,
         'tags' => true,
         'updated_at' => false,
+        'verification_checked_at' => true,
         'verification_status' => true
     ];
 
@@ -206,6 +209,7 @@ class ProductLeadWithAttributes implements ModelInterface, ArrayAccess, \JsonSer
         'position' => 'position',
         'tags' => 'tags',
         'updated_at' => 'updatedAt',
+        'verification_checked_at' => 'verificationCheckedAt',
         'verification_status' => 'verificationStatus'
     ];
 
@@ -225,6 +229,7 @@ class ProductLeadWithAttributes implements ModelInterface, ArrayAccess, \JsonSer
         'position' => 'setPosition',
         'tags' => 'setTags',
         'updated_at' => 'setUpdatedAt',
+        'verification_checked_at' => 'setVerificationCheckedAt',
         'verification_status' => 'setVerificationStatus'
     ];
 
@@ -244,6 +249,7 @@ class ProductLeadWithAttributes implements ModelInterface, ArrayAccess, \JsonSer
         'position' => 'getPosition',
         'tags' => 'getTags',
         'updated_at' => 'getUpdatedAt',
+        'verification_checked_at' => 'getVerificationCheckedAt',
         'verification_status' => 'getVerificationStatus'
     ];
 
@@ -314,6 +320,7 @@ class ProductLeadWithAttributes implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('position', $data ?? [], null);
         $this->setIfExists('tags', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('verification_checked_at', $data ?? [], null);
         $this->setIfExists('verification_status', $data ?? [], null);
     }
 
@@ -693,6 +700,40 @@ class ProductLeadWithAttributes implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable updated_at cannot be null');
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets verification_checked_at
+     *
+     * @return \DateTime|null
+     */
+    public function getVerificationCheckedAt()
+    {
+        return $this->container['verification_checked_at'];
+    }
+
+    /**
+     * Sets verification_checked_at
+     *
+     * @param \DateTime|null $verification_checked_at The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
+     *
+     * @return self
+     */
+    public function setVerificationCheckedAt($verification_checked_at)
+    {
+        if (is_null($verification_checked_at)) {
+            array_push($this->openAPINullablesSetToNull, 'verification_checked_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('verification_checked_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['verification_checked_at'] = $verification_checked_at;
 
         return $this;
     }

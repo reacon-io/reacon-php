@@ -57,11 +57,11 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
      * @var string[]
      */
     protected static $openAPITypes = [
+        'checked_at' => 'string',
         'confidence' => 'float',
         'email' => 'string',
         'freshness' => 'string',
         'status' => 'string',
-        'checked_at' => 'string',
         'details' => '\Reacon\Sdk\Model\CapabilityEmailVerifiedDetails',
         'score' => 'float',
         'sources' => 'int',
@@ -78,11 +78,11 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'checked_at' => null,
         'confidence' => null,
         'email' => null,
         'freshness' => null,
         'status' => null,
-        'checked_at' => null,
         'details' => null,
         'score' => null,
         'sources' => null,
@@ -97,11 +97,11 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'checked_at' => false,
         'confidence' => false,
         'email' => false,
         'freshness' => false,
         'status' => false,
-        'checked_at' => false,
         'details' => false,
         'score' => false,
         'sources' => false,
@@ -196,11 +196,11 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
      * @var string[]
      */
     protected static $attributeMap = [
+        'checked_at' => 'checkedAt',
         'confidence' => 'confidence',
         'email' => 'email',
         'freshness' => 'freshness',
         'status' => 'status',
-        'checked_at' => 'checkedAt',
         'details' => 'details',
         'score' => 'score',
         'sources' => 'sources',
@@ -215,11 +215,11 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
      * @var string[]
      */
     protected static $setters = [
+        'checked_at' => 'setCheckedAt',
         'confidence' => 'setConfidence',
         'email' => 'setEmail',
         'freshness' => 'setFreshness',
         'status' => 'setStatus',
-        'checked_at' => 'setCheckedAt',
         'details' => 'setDetails',
         'score' => 'setScore',
         'sources' => 'setSources',
@@ -234,11 +234,11 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
      * @var string[]
      */
     protected static $getters = [
+        'checked_at' => 'getCheckedAt',
         'confidence' => 'getConfidence',
         'email' => 'getEmail',
         'freshness' => 'getFreshness',
         'status' => 'getStatus',
-        'checked_at' => 'getCheckedAt',
         'details' => 'getDetails',
         'score' => 'getScore',
         'sources' => 'getSources',
@@ -304,11 +304,11 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('checked_at', $data ?? [], null);
         $this->setIfExists('confidence', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('freshness', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
-        $this->setIfExists('checked_at', $data ?? [], null);
         $this->setIfExists('details', $data ?? [], null);
         $this->setIfExists('score', $data ?? [], null);
         $this->setIfExists('sources', $data ?? [], null);
@@ -344,6 +344,9 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
     {
         $invalidProperties = [];
 
+        if ($this->container['checked_at'] === null) {
+            $invalidProperties[] = "'checked_at' can't be null";
+        }
         if ($this->container['confidence'] === null) {
             $invalidProperties[] = "'confidence' can't be null";
         }
@@ -355,9 +358,6 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
         }
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
-        }
-        if ($this->container['checked_at'] === null) {
-            $invalidProperties[] = "'checked_at' can't be null";
         }
         if ($this->container['details'] === null) {
             $invalidProperties[] = "'details' can't be null";
@@ -388,6 +388,33 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets checked_at
+     *
+     * @return string
+     */
+    public function getCheckedAt()
+    {
+        return $this->container['checked_at'];
+    }
+
+    /**
+     * Sets checked_at
+     *
+     * @param string $checked_at checked_at
+     *
+     * @return self
+     */
+    public function setCheckedAt($checked_at)
+    {
+        if (is_null($checked_at)) {
+            throw new \InvalidArgumentException('non-nullable checked_at cannot be null');
+        }
+        $this->container['checked_at'] = $checked_at;
+
+        return $this;
+    }
 
     /**
      * Gets confidence
@@ -493,33 +520,6 @@ class IntegrationCapabilityResponseOutputNonNull implements ModelInterface, Arra
             throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
-
-        return $this;
-    }
-
-    /**
-     * Gets checked_at
-     *
-     * @return string
-     */
-    public function getCheckedAt()
-    {
-        return $this->container['checked_at'];
-    }
-
-    /**
-     * Sets checked_at
-     *
-     * @param string $checked_at checked_at
-     *
-     * @return self
-     */
-    public function setCheckedAt($checked_at)
-    {
-        if (is_null($checked_at)) {
-            throw new \InvalidArgumentException('non-nullable checked_at cannot be null');
-        }
-        $this->container['checked_at'] = $checked_at;
 
         return $this;
     }

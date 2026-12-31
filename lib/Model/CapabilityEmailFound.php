@@ -57,6 +57,7 @@ class CapabilityEmailFound implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $openAPITypes = [
+        'checked_at' => '\DateTime',
         'confidence' => 'float',
         'email' => 'string',
         'freshness' => 'string',
@@ -71,6 +72,7 @@ class CapabilityEmailFound implements ModelInterface, ArrayAccess, \JsonSerializ
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'checked_at' => 'date-time',
         'confidence' => null,
         'email' => null,
         'freshness' => null,
@@ -83,6 +85,7 @@ class CapabilityEmailFound implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'checked_at' => false,
         'confidence' => false,
         'email' => false,
         'freshness' => false,
@@ -175,6 +178,7 @@ class CapabilityEmailFound implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
+        'checked_at' => 'checkedAt',
         'confidence' => 'confidence',
         'email' => 'email',
         'freshness' => 'freshness',
@@ -187,6 +191,7 @@ class CapabilityEmailFound implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
+        'checked_at' => 'setCheckedAt',
         'confidence' => 'setConfidence',
         'email' => 'setEmail',
         'freshness' => 'setFreshness',
@@ -199,6 +204,7 @@ class CapabilityEmailFound implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
+        'checked_at' => 'getCheckedAt',
         'confidence' => 'getConfidence',
         'email' => 'getEmail',
         'freshness' => 'getFreshness',
@@ -262,6 +268,7 @@ class CapabilityEmailFound implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('checked_at', $data ?? [], null);
         $this->setIfExists('confidence', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('freshness', $data ?? [], null);
@@ -321,6 +328,33 @@ class CapabilityEmailFound implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets checked_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCheckedAt()
+    {
+        return $this->container['checked_at'];
+    }
+
+    /**
+     * Sets checked_at
+     *
+     * @param \DateTime|null $checked_at The day of the check behind the status, as midnight UTC. Missing when it is not known.
+     *
+     * @return self
+     */
+    public function setCheckedAt($checked_at)
+    {
+        if (is_null($checked_at)) {
+            throw new \InvalidArgumentException('non-nullable checked_at cannot be null');
+        }
+        $this->container['checked_at'] = $checked_at;
+
+        return $this;
+    }
 
     /**
      * Gets confidence

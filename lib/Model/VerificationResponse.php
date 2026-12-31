@@ -57,8 +57,12 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $openAPITypes = [
+        'message' => 'string',
+        'next_retry_at' => '\DateTime',
         'result' => '\Reacon\Sdk\Model\VerificationResult',
+        'retry_after_seconds' => 'int',
         'stages' => '\Reacon\Sdk\Model\VerificationStage[]',
+        'state' => 'string',
         'updated_at' => '\DateTime'
     ];
 
@@ -70,8 +74,12 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'message' => null,
+        'next_retry_at' => 'date-time',
         'result' => null,
+        'retry_after_seconds' => null,
         'stages' => null,
+        'state' => null,
         'updated_at' => 'date-time'
     ];
 
@@ -81,8 +89,12 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'message' => false,
+        'next_retry_at' => false,
         'result' => false,
+        'retry_after_seconds' => false,
         'stages' => false,
+        'state' => false,
         'updated_at' => false
     ];
 
@@ -172,8 +184,12 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
+        'message' => 'message',
+        'next_retry_at' => 'nextRetryAt',
         'result' => 'result',
+        'retry_after_seconds' => 'retryAfterSeconds',
         'stages' => 'stages',
+        'state' => 'state',
         'updated_at' => 'updatedAt'
     ];
 
@@ -183,8 +199,12 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
+        'message' => 'setMessage',
+        'next_retry_at' => 'setNextRetryAt',
         'result' => 'setResult',
+        'retry_after_seconds' => 'setRetryAfterSeconds',
         'stages' => 'setStages',
+        'state' => 'setState',
         'updated_at' => 'setUpdatedAt'
     ];
 
@@ -194,8 +214,12 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
+        'message' => 'getMessage',
+        'next_retry_at' => 'getNextRetryAt',
         'result' => 'getResult',
+        'retry_after_seconds' => 'getRetryAfterSeconds',
         'stages' => 'getStages',
+        'state' => 'getState',
         'updated_at' => 'getUpdatedAt'
     ];
 
@@ -256,8 +280,12 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('next_retry_at', $data ?? [], null);
         $this->setIfExists('result', $data ?? [], null);
+        $this->setIfExists('retry_after_seconds', $data ?? [], null);
         $this->setIfExists('stages', $data ?? [], null);
+        $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
 
@@ -291,6 +319,10 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         if ($this->container['result'] === null) {
             $invalidProperties[] = "'result' can't be null";
         }
+        if (!is_null($this->container['retry_after_seconds']) && ($this->container['retry_after_seconds'] < 1)) {
+            $invalidProperties[] = "invalid value for 'retry_after_seconds', must be bigger than or equal to 1.";
+        }
+
         if ($this->container['stages'] === null) {
             $invalidProperties[] = "'stages' can't be null";
         }
@@ -311,6 +343,60 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets message
+     *
+     * @return string|null
+     */
+    public function getMessage()
+    {
+        return $this->container['message'];
+    }
+
+    /**
+     * Sets message
+     *
+     * @param string|null $message message
+     *
+     * @return self
+     */
+    public function setMessage($message)
+    {
+        if (is_null($message)) {
+            throw new \InvalidArgumentException('non-nullable message cannot be null');
+        }
+        $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets next_retry_at
+     *
+     * @return \DateTime|null
+     */
+    public function getNextRetryAt()
+    {
+        return $this->container['next_retry_at'];
+    }
+
+    /**
+     * Sets next_retry_at
+     *
+     * @param \DateTime|null $next_retry_at When the mail server is asked again, if it said \"later\".
+     *
+     * @return self
+     */
+    public function setNextRetryAt($next_retry_at)
+    {
+        if (is_null($next_retry_at)) {
+            throw new \InvalidArgumentException('non-nullable next_retry_at cannot be null');
+        }
+        $this->container['next_retry_at'] = $next_retry_at;
+
+        return $this;
+    }
 
     /**
      * Gets result
@@ -340,6 +426,37 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Gets retry_after_seconds
+     *
+     * @return int|null
+     */
+    public function getRetryAfterSeconds()
+    {
+        return $this->container['retry_after_seconds'];
+    }
+
+    /**
+     * Sets retry_after_seconds
+     *
+     * @param int|null $retry_after_seconds Seconds to wait before sending the request again; the same as the Retry-After header.
+     *
+     * @return self
+     */
+    public function setRetryAfterSeconds($retry_after_seconds)
+    {
+        if (is_null($retry_after_seconds)) {
+            throw new \InvalidArgumentException('non-nullable retry_after_seconds cannot be null');
+        }
+        if (($retry_after_seconds < 1)) {
+            throw new \InvalidArgumentException('invalid value for $retry_after_seconds when calling VerificationResponse., must be bigger than or equal to 1.');
+        }
+
+        $this->container['retry_after_seconds'] = $retry_after_seconds;
+
+        return $this;
+    }
+
+    /**
      * Gets stages
      *
      * @return \Reacon\Sdk\Model\VerificationStage[]
@@ -362,6 +479,33 @@ class VerificationResponse implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable stages cannot be null');
         }
         $this->container['stages'] = $stages;
+
+        return $this;
+    }
+
+    /**
+     * Gets state
+     *
+     * @return string|null
+     */
+    public function getState()
+    {
+        return $this->container['state'];
+    }
+
+    /**
+     * Sets state
+     *
+     * @param string|null $state Only while the check is not finished: queued or processing. Clients preserve future values.
+     *
+     * @return self
+     */
+    public function setState($state)
+    {
+        if (is_null($state)) {
+            throw new \InvalidArgumentException('non-nullable state cannot be null');
+        }
+        $this->container['state'] = $state;
 
         return $this;
     }

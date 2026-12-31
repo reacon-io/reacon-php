@@ -72,6 +72,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
         'position' => 'string',
         'score' => 'float',
         'status' => 'string',
+        'status_checked_at' => 'string',
         'updated_at' => 'string'
     ];
 
@@ -98,6 +99,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
         'position' => null,
         'score' => null,
         'status' => null,
+        'status_checked_at' => null,
         'updated_at' => null
     ];
 
@@ -122,6 +124,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
         'position' => true,
         'score' => false,
         'status' => false,
+        'status_checked_at' => true,
         'updated_at' => false
     ];
 
@@ -226,6 +229,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
         'position' => 'position',
         'score' => 'score',
         'status' => 'status',
+        'status_checked_at' => 'status_checked_at',
         'updated_at' => 'updated_at'
     ];
 
@@ -250,6 +254,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
         'position' => 'setPosition',
         'score' => 'setScore',
         'status' => 'setStatus',
+        'status_checked_at' => 'setStatusCheckedAt',
         'updated_at' => 'setUpdatedAt'
     ];
 
@@ -274,6 +279,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
         'position' => 'getPosition',
         'score' => 'getScore',
         'status' => 'getStatus',
+        'status_checked_at' => 'getStatusCheckedAt',
         'updated_at' => 'getUpdatedAt'
     ];
 
@@ -349,6 +355,7 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('position', $data ?? [], null);
         $this->setIfExists('score', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('status_checked_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
 
@@ -865,6 +872,40 @@ class EmailRevealResponseProfile implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets status_checked_at
+     *
+     * @return string|null
+     */
+    public function getStatusCheckedAt()
+    {
+        return $this->container['status_checked_at'];
+    }
+
+    /**
+     * Sets status_checked_at
+     *
+     * @param string|null $status_checked_at status_checked_at
+     *
+     * @return self
+     */
+    public function setStatusCheckedAt($status_checked_at)
+    {
+        if (is_null($status_checked_at)) {
+            array_push($this->openAPINullablesSetToNull, 'status_checked_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('status_checked_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['status_checked_at'] = $status_checked_at;
 
         return $this;
     }
