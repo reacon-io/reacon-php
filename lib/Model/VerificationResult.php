@@ -66,6 +66,7 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
         'disposable' => 'bool',
         'disposable_checked' => 'bool',
         'last_clear' => '\Reacon\Sdk\Model\LastClearResult',
+        'mailbox_full' => 'bool',
         'mx_host' => 'string',
         'resolved_ip' => 'string',
         'score' => 'float',
@@ -89,6 +90,7 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
         'disposable' => null,
         'disposable_checked' => null,
         'last_clear' => null,
+        'mailbox_full' => null,
         'mx_host' => null,
         'resolved_ip' => null,
         'score' => null,
@@ -110,6 +112,7 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
         'disposable' => false,
         'disposable_checked' => false,
         'last_clear' => false,
+        'mailbox_full' => false,
         'mx_host' => false,
         'resolved_ip' => false,
         'score' => false,
@@ -211,6 +214,7 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
         'disposable' => 'disposable',
         'disposable_checked' => 'disposableChecked',
         'last_clear' => 'lastClear',
+        'mailbox_full' => 'mailboxFull',
         'mx_host' => 'mxHost',
         'resolved_ip' => 'resolvedIp',
         'score' => 'score',
@@ -232,6 +236,7 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
         'disposable' => 'setDisposable',
         'disposable_checked' => 'setDisposableChecked',
         'last_clear' => 'setLastClear',
+        'mailbox_full' => 'setMailboxFull',
         'mx_host' => 'setMxHost',
         'resolved_ip' => 'setResolvedIp',
         'score' => 'setScore',
@@ -253,6 +258,7 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
         'disposable' => 'getDisposable',
         'disposable_checked' => 'getDisposableChecked',
         'last_clear' => 'getLastClear',
+        'mailbox_full' => 'getMailboxFull',
         'mx_host' => 'getMxHost',
         'resolved_ip' => 'getResolvedIp',
         'score' => 'getScore',
@@ -325,6 +331,7 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('disposable', $data ?? [], null);
         $this->setIfExists('disposable_checked', $data ?? [], null);
         $this->setIfExists('last_clear', $data ?? [], null);
+        $this->setIfExists('mailbox_full', $data ?? [], null);
         $this->setIfExists('mx_host', $data ?? [], null);
         $this->setIfExists('resolved_ip', $data ?? [], null);
         $this->setIfExists('score', $data ?? [], null);
@@ -631,6 +638,33 @@ class VerificationResult implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable last_clear cannot be null');
         }
         $this->container['last_clear'] = $last_clear;
+
+        return $this;
+    }
+
+    /**
+     * Gets mailbox_full
+     *
+     * @return bool|null
+     */
+    public function getMailboxFull()
+    {
+        return $this->container['mailbox_full'];
+    }
+
+    /**
+     * Sets mailbox_full
+     *
+     * @param bool|null $mailbox_full Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.
+     *
+     * @return self
+     */
+    public function setMailboxFull($mailbox_full)
+    {
+        if (is_null($mailbox_full)) {
+            throw new \InvalidArgumentException('non-nullable mailbox_full cannot be null');
+        }
+        $this->container['mailbox_full'] = $mailbox_full;
 
         return $this;
     }
