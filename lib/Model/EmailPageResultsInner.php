@@ -67,6 +67,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'full_name' => 'string',
         'has_accounts' => 'bool',
         'id' => 'string',
+        'insights_open' => 'bool',
         'last_name' => 'string',
         'last_seen' => 'string',
         'linkedin' => 'string',
@@ -100,6 +101,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'full_name' => null,
         'has_accounts' => null,
         'id' => null,
+        'insights_open' => null,
         'last_name' => null,
         'last_seen' => null,
         'linkedin' => null,
@@ -131,6 +133,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'full_name' => true,
         'has_accounts' => false,
         'id' => false,
+        'insights_open' => false,
         'last_name' => true,
         'last_seen' => false,
         'linkedin' => true,
@@ -242,6 +245,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'full_name' => 'full_name',
         'has_accounts' => 'has_accounts',
         'id' => 'id',
+        'insights_open' => 'insights_open',
         'last_name' => 'last_name',
         'last_seen' => 'last_seen',
         'linkedin' => 'linkedin',
@@ -273,6 +277,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'full_name' => 'setFullName',
         'has_accounts' => 'setHasAccounts',
         'id' => 'setId',
+        'insights_open' => 'setInsightsOpen',
         'last_name' => 'setLastName',
         'last_seen' => 'setLastSeen',
         'linkedin' => 'setLinkedin',
@@ -304,6 +309,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'full_name' => 'getFullName',
         'has_accounts' => 'getHasAccounts',
         'id' => 'getId',
+        'insights_open' => 'getInsightsOpen',
         'last_name' => 'getLastName',
         'last_seen' => 'getLastSeen',
         'linkedin' => 'getLinkedin',
@@ -386,6 +392,7 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('full_name', $data ?? [], null);
         $this->setIfExists('has_accounts', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('insights_open', $data ?? [], null);
         $this->setIfExists('last_name', $data ?? [], null);
         $this->setIfExists('last_seen', $data ?? [], null);
         $this->setIfExists('linkedin', $data ?? [], null);
@@ -771,6 +778,33 @@ class EmailPageResultsInner implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets insights_open
+     *
+     * @return bool|null
+     */
+    public function getInsightsOpen()
+    {
+        return $this->container['insights_open'];
+    }
+
+    /**
+     * Sets insights_open
+     *
+     * @param bool|null $insights_open Whether your team has Web insights of this email open: asking for them again takes no credits. It says nothing about other teams.
+     *
+     * @return self
+     */
+    public function setInsightsOpen($insights_open)
+    {
+        if (is_null($insights_open)) {
+            throw new \InvalidArgumentException('non-nullable insights_open cannot be null');
+        }
+        $this->container['insights_open'] = $insights_open;
 
         return $this;
     }
